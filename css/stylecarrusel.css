@@ -1,0 +1,115 @@
+
+.container-carousel{
+    padding: 10px 10.2%;
+}
+.carousel{
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 3em auto;
+    display:flex;
+    gap:1em;
+    scroll-behavior: smooth;
+    anchor-name: --carousel;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; 
+    scroll-marker-group: after;
+}
+.carousel::scroll-marker-group{
+    display: flex;
+    justify-content: center;
+    gap: .5em;
+        }
+.card::scroll-marker{
+    content: '';
+    height: 1em;
+    width: 1em;
+    background-color: #737A57;
+    border-radius: 50%;
+}
+.card::scroll-marker:target-current{
+    background-color: #D44D40;
+}
+.carousel::-webkit-scrollbar{
+    display:none;
+}
+.carousel::scroll-button(right),.carousel::scroll-button(left){
+    content: '>';
+    border: none;
+    background-color: #737A57; 
+    font-size: 2rem;
+    color: white;
+    border-radius:50%;
+    padding-bottom: .1em;
+    cursor:pointer;
+    position: fixed;
+    position-anchor: --carousel;
+    position-area:right center;
+    width: 1.3em;
+}
+.carousel::scroll-button(right){
+ translate:-50%;
+}
+.carousel::scroll-button(left){
+    content: '<';
+    position-area: left center;
+    
+}
+.carousel::scroll-button(right):disabled, .carousel::scroll-button(left):disabled{
+    opacity: 0.5;
+    cursor: auto;
+}
+.card{
+    scroll-snap-align:start;
+    flex: 0 0 20em;
+    aspect-ratio: 5/3;
+    background-color:#D44D40;
+    padding: 1em;
+    border-radius: 30px;
+    text-align: center;
+    align-content: center;
+}
+@media (max-width: 1200px) and (min-width: 1025px) {
+    .card {
+        flex: 0 0 29%; /* 3 tarjetas visibles aproximadamente */
+    }
+}
+@media(max-width: 1024px) {
+    .card {
+        flex: 0 0 45%; /* 2 tarjetas visibles */
+    }
+}
+
+/* Responsive: tablet pequeña / móvil grande */
+@media(max-width: 768px) {
+    .card {
+        flex: 0 0 43%; /* casi una tarjeta completa, centrada */
+        justify-content: center;
+    }
+}
+
+/* Responsive: móvil pequeño */
+@media(max-width: 500px) {
+    .container-carousel {
+        padding: 0 8%;
+    }
+    .carousel {
+        gap: 0;
+    }
+    .card {
+        flex: 0 0 92.3%; /* solo una tarjeta por pantalla */
+    }
+}
+@media(max-width: 400px) {
+    .container-carousel {
+        padding: 0 5%; /* menos padding para aprovechar el ancho */
+    }
+    .carousel {
+        gap: 0.5em; /* un pequeño espacio entre tarjetas */
+    }
+    .card {
+        flex: 0 0 91%; /* siempre una tarjeta por pantalla */
+    }
+}
+.imagen1{
+    width: 100%;
+}

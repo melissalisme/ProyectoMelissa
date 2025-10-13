@@ -1,0 +1,234 @@
+/* ------------------ RESET ------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+}
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ------------------ TÍTULOS ------------------ */
+.heading-1 {
+  text-align: center;
+  font-weight: 600;
+  font-size: 2rem;
+ color:#451814;
+  margin: 40px 0 20px;
+}
+
+/* ------------------ FORMULARIO INVENTARIO ------------------ */
+.maininv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+/*.contenedor2 {
+  width: 100%;
+  max-width: 750px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  padding: 30px;
+}*/
+.contenedor2{
+width: 100%;
+height: calc(100vh); 
+box-sizing: border-box;
+  background-repeat: no-repeat;
+  background-image:url(../../img/FONDO.png); ;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.formulario{
+  margin-top:calc(22vh);
+  background-color: white;
+  display: flex;             /* Flexbox para centrar */
+  justify-content: center;   /* Centra horizontal */
+  align-items: center;     
+  padding: 30px;
+  border-radius: 18px;
+  
+}
+.contenedor2 h2 {
+  font-size: 1.6rem;
+  color:#451814;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-spacing: 20px;
+}
+
+.input-contenedor2 {
+  position: relative;
+  width: 100%;
+}
+
+.input-contenedor2 input {
+  width: 100%;
+  padding: 14px 40px 14px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.3s ease;
+}
+.input-contenedor2 input:focus {
+  border-color: #451814;
+  
+}
+.input-contenedor2 label {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  font-size: 0.75rem;
+  color:#451814;
+  background: #fff;
+  padding: 0 4px;
+}
+.input-contenedor2 i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #451814;
+}
+
+.contenedor2 button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(135deg, #F55452, #ff7675);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.contenedor2 button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+/* ------------------ CATÁLOGO ------------------ */
+.top-productos {
+  width: 100%;
+height: calc(100vh); 
+box-sizing: border-box;
+  padding: 60px 20px;
+}
+.container-products {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem;
+}
+.card-product {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card-product:hover {
+  transform: translateY(-6px);
+}
+.container-img {
+  position: relative;
+}
+.container-img img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* botones flotantes */
+.button-group {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s ease;
+}
+.card-product:hover .button-group {
+  opacity: 1;
+  transform: translateX(0);
+}
+.button-group span {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.button-group span:hover {
+  background: #F55452;
+  color: #fff;
+}
+
+/* contenido */
+.content-card-product {
+  padding: 16px;
+  text-align: center;
+}
+.stars i {
+  color: #ffcd38;
+}
+.descripproduct {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 10px 0;
+  text-align: justify;
+}
+.content-card-product h3 {
+  font-size: 1.2rem;
+  margin: 6px 0;
+  transition: color 0.3s ease;
+}
+.content-card-product h3:hover {
+  color: #D44D40;
+}
+.price {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 12px 0;
+  color: #333;
+}
+.btn-1 {
+  display: inline-block;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #F55452, #FF7675);
+  border-radius: 25px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+.btn-1:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #ff6b6b, #ff8787);
+}

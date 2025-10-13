@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+	--rosa-claro: #F9D8D6;
+	--coral: #ECAFA6;
+	--verde-hoja: #B2BEAB;
+	--verde-musgo: #737A57;
+	--terracota: #D6714E;
+	--verde: #A6A98D;
+	--arena: #F2E1CD;
+	--blanco: #FFFFFF;
+	--gris: #F8F8F8;
+	--negro: #2B2B2B;
+	--rojo-ladrillo: #D44D40;
+	--clr-blue: #596b9f;
+}
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 70px; /* ajusta según el alto real del header */
+  font-family: "Montserrat", sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  line-height: 1.6;
+}
+
+
+.menu{
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  background: #fff;
+  z-index: 1000;
+
+  display: grid;
+  grid-template-rows: auto auto; /* Fila 1 (top-row) + Fila 2 (navbar) */
+  row-gap: 10px;
+  padding: 12px 40px 10px 40px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+
+/* FILA 1 */
+.top-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* deja espacio entre buscador y sociales */
+  position: relative;             /* para centrar el logo con absolute */
+  min-height: 60px;
+}
+
+/* Logo centrado real */
+.logo{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-block;
+  line-height: 0;
+}
+.logo img{
+  width:70px;
+  height: auto;
+}
+
+/* BUSCADOR  */
+.search{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 600px
+}
+.search input{
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 999px;
+  flex: 1 1 240px; /* permite crecer hasta donde haya espacio */
+  outline: none;
+}
+.search button{
+  padding: 10px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #F55452;
+  color: #fff;
+  cursor: pointer;
+}
+.search button:hover{
+  background: #E56820;
+}
+
+/* Sociales (derecha) */
+.socials-1 img{
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+/* FILA 2: Navbar */
+.navbar ul{
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  padding-top: 6px;
+  flex-wrap: wrap;
+}
+.navbar a{
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  color: #000;
+  padding-bottom: 6px;
+  transition: .10s;
+}
+.navbar a:hover{
+  color: #424242;
+  border-bottom: 4px solid #2e2e2e;
+}
+
+
+.wrap{
+	max-width: 11000px;
+	width: 90%;
+	margin: auto;
+}
+
+.wrap > h1{
+	color: var(--negro);
+	font-weight: 400;
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+	margin: 15px 0px;
+}
+
+.wrap > h1:after{
+	content: '';
+	width: 100%;
+	height: 1px;
+	background: var(--verde-hoja);
+	margin: 20px 0;
+}
+
+.store-wrapper{
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.category_list {
+    position: sticky;
+    top: 2.5rem;
+    left: 0;
+    width: 24rem;         /* Mucho más ancho */
+    min-width: 18rem;     /* Más ancho mínimo */
+    background: var(--blanco);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-radius: 1rem;
+    padding: 3rem 2rem;   /* Más padding */
+    z-index: 10;
+    height: fit-content;
+}
+
+.category_list .category_item {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0;      /* Más alto */
+    margin-bottom: 2rem;  /* Más espacio entre categorías */
+    background: var(--terracota);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    text-align: center;
+    text-decoration: none;
+    color: #FFF;
+    border-radius: 1.2rem;
+    font-size: 1.1rem;      /* Texto mucho más grande */
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.category_list .category_item:hover {
+    background: var(--clr-blue);
+    color: var(--blanco);
+    transform: scale(1.04);
+}
+
+.store-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 0rem;
+    position: relative;
+}
+
+/* Categorías fijas a la izquierda */
+.category_list {
+    position: sticky;
+    top: 40px;
+    left: 0;
+    width: 320px;
+    min-width: 180px;
+    background: var(--blanco);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-radius: 10px;
+    padding: 20px 10px;
+    z-index: 10;
+    height: fit-content;
+}
+
+/* Productos a la derecha */
+
+
+* {
+    padding: 0;
+    margin: 0;
+font-family: "Monserrat",sans-serif;
+}
+
+.top-productos {
+  padding: 60px 20px;
+}
+.heading-1{
+    text-align: center;
+    font-weight: 500;
+    font-size: 3rem;
+}
+/* ------------------ TARJETAS MODERNAS ------------------ */
+/* ------------------ TARJETAS MODERNAS LISTAS ------------------ */
+.container-products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 260px)); /* Mantiene columnas de PHP */
+    justify-content: center;
+    gap: 1rem;
+}
+
+.card-product {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.card-product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.container-img {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.container-img img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover; /* recorta y centra sin deformar */
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.card-product:hover .container-img img {
+    transform: scale(1.05);
+}
+
+/* BOTONES FLOTANTES */
+.button-group {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s ease;
+}
+
+.card-product:hover .button-group {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.button-group span {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button-group span:hover {
+    background: #F55452;
+    color: #fff;
+}
+
+/* CONTENIDO DE TARJETA */
+.content-card-product {
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.content-card-product h3 {
+    font-size: 1.2rem;
+    margin: 6px 0;
+    transition: color 0.3s ease;
+}
+
+.content-card-product h3:hover {
+    color: #D44D40;
+}
+
+.stars i {
+    color: #ffcd38;
+    margin: 0 1px;
+}
+
+.descripproduct {
+    font-size: 0.9rem;
+    color: #555;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin: 12px 0;
+}
+
+.btn-1 {
+  display: inline-block;
+    padding: 8px 16px; /* reduce el padding horizontal */
+    background: linear-gradient(135deg, #F55452, #FF7675);
+    border-radius: 25px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    align-self: center; /* centra el botón en la tarjeta */
+}
+
+.btn-1:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ff6b6b, #ff8787);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) and (min-width: 1025px) {
+    .container-img img {
+        height: 300px;
+    }
+}
+
+@media(max-width: 1024px) {
+    .container-img img {
+        height: 280px;
+    }
+}
+
+@media(max-width: 768px) {
+    .container-img img {
+        height: 250px;
+    }
+    .container-products {
+        grid-template-columns: repeat(2, minmax(0, 20rem));
+    }
+}
+
+@media(max-width: 500px) {
+    .container-img img {
+        height: 220px;
+    }
+    .container-products {
+        grid-template-columns: 1fr;
+    }
+}
+

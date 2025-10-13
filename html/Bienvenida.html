@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLEP</title>
+    <!--CSSSS-->
+    <link rel="stylesheet" href="../css/Index.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+
+    <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
+</head>
+<header class="header">
+    <!-- MENÚ DE DOS FILAS -->
+    <div class="menu container">
+        <!-- FILA 1: Buscador (izq) + Logo centrado + sociales (der) -->
+        <div class="top-row">
+    <form class="search" role="search" aria-label="Buscar en VLEB" method="get"  action="Categorias.php">
+        <input type="search" placeholder="Buscar productos…" name="busqueda" value="<?php echo $_REQUEST['nombre'] ?? ''; ?>">
+        <input type="hidden" name="modulo" value="productos">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <a href="#" class="logo" aria-label="Ir al inicio">
+        <img src="../img/Logos/VLEB-FINALBLANCO.png" alt="VLEB">
+    </a>
+
+    <div class="top-right">
+        <div class="socials-1">
+            <a href="#"><img src="../img/r1.svg" alt=""></a>
+            <a href="#"><img src="../img/r2.svg" alt=""></a>
+            <a href="#"><img src="../img/r3.svg" alt=""></a>
+        </div>
+        <div class="top-right-buttons">
+            <a href="../php/IniciarSesion.php" class="btn-Ingresar">Ingresar</a>
+            <a href="../php/CrearCuenta.php" class="btn-Ingresar">Crear cuenta</a>
+        </div>
+    </div>
+</div>
+
+        <!-- FILA 2: Navbar -->
+        <nav class="navbar">
+    <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Ayuda</a></li>
+        <li><a href="#">Más Sobre Nosotros</a></li>
+        <li><a href="#">Likes</a></li>
+        <li><a href="#">Categorías</a></li>
+    </ul>
+</nav>
+    </div>
+<!--HASTA AQUI-->
+    <div class="header-content container">
+        
+        <div class="header-txt">
+        <h1>VLEB
+        </h1>
+
+        <p class="vlebdescrip">
+        Descubre productos únicos y apoya a microempresas locales de La Paz.
+        </p>
+        <a href="#" class="btn-1">Información</a>
+    </div>
+        
+    <div class="headerimg">
+        <img class="logoheader" src="../img/Logos/VLEB-FINALBLANCO.png" alt="">
+    </div>
+
+    </div>
+    </header>
+    <div class="categorias">
+    <div class="container-carousel">
+    <h2 class="CategoriasTitulo">Comprar por categoría</h2>
+    <div class="carousel">
+<!-------------------------------------------------CARD-->
+        <div class="card">
+            <img src="../img/productos/tecnologia.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Electrónica</h3>
+            <h2 class="cattxtdescrip">Dispositivos electrónicos como teléfonos, computadoras, televisores, etc.</h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="../img/productos/ropa.txt" alt="" class="catimagen">
+            <h3 class="cattexto">Ropa y Accesorios</h3>
+            <h2 class="cattxtdescrip">prendas de vestir, calzado, accesorios como joyas, relojes, etc.</h2>
+        </div>
+        <!--CARD-->
+        <div class="card">
+            <img src="../img/productos/muebles.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Hogar y Muebles</h3>
+            <h2 class="cattxtdescrip"> artículos para el hogar, muebles, decoración, electrodomésticos, etc.4. Alimentos y Bebidas: productos </h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="../img/productos/mundoverde.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Alimentos y Bebidas</h3>
+            <h2 class="cattxtdescrip">Productos alimenticios, bebidas, vinos, etc.</h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="Categorias/img/abrigos/02.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Salud y Belleza</h3>
+            <h2 class="cattxtdescrip">Productos de cuidado personal, cosméticos, productos de higiene, etc.</h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="Categorias/img/abrigos/02.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Deportes y Aire Libre</h3>
+            <h2 class="cattxtdescrip">Artículos deportivos, equipo de camping, ropa y accesorios deportivos, etc.</h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="Categorias/img/abrigos/01.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Juguetes y Juegos</h3>
+            <h2 class="cattxtdescrip">Juguetes para niños, juegos de mesa, etc.</h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="Categorias/img/abrigos/02.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Libros y Material de Oficina</h3>
+            <h2 class="cattxtdescrip">Libros, material de oficina, papel, etc.</h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="Categorias/img/abrigos/01.jpg" alt="" class="catimagen">
+            <h3 class="cattexto">Automotriz</h3>
+            <h2 class="cattxtdescrip">Accesorios y repuestos para vehículos, herramientas, etc.</h2>
+        </div>
+<!---------------------------------------------CARD-->
+        <div class="card">
+            <img src="img/productos/viajes.png" alt="" class="catimagen">
+            <h3 class="cattexto">Viajes y Servicios</h3>
+            <h2 class="cattxtdescrip"></h2>
+        </div>
+<!---------------------------------------------CARD-->
+    </div>
+    </div>
+</div>
+</body>
+</html>

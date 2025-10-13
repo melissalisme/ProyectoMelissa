@@ -1,0 +1,83 @@
+.registro-body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: url("../img/FONDO.png") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.registro-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.registro-box {
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  max-width: 500px;
+  width: 90%;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+.registro-box h2 {
+  color: #E94E2F;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formulario label {
+  font-weight: 600;
+  color: #2A4D4F;
+}
+
+.formulario input,
+.formulario select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.productos-vende {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.productos-vende label {
+  font-size: 0.95rem;
+  color: #2B2D42;
+}
+
+.btn-crear {
+  padding: 14px;
+  background: #2F7D4F;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-crear:hover {
+  background: #228B22;
+  transform: scale(1.05);
+}

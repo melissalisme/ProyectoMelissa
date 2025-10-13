@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paleta de Colores</title>
+  <style>
+    :root {
+      --rojo-ladrillo: #D44D40;
+      --rosa-claro: #F9D8D6;
+      --coral: #ECAFA6;
+      --verde-hoja: #B2BEAB;
+      --verde-musgo: #737A57;
+
+      --terracota: #D6714E;
+      --verde: #A6A98D;
+      --arena: #F2E1CD;
+      --blanco: #FFFFFF;
+      --gris: #F8F8F8;
+      --negro: #2B2B2B;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--gris);
+      padding: 2rem;
+      color: var(--negro);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .color-box {
+      border-radius: 8px;
+      padding: 1rem;
+      color: var(--negro);
+      border: 1px solid #ccc;
+    }
+
+    .color-sample {
+      height: 100px;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Paleta de Colores</h1>
+  <div class="color-grid">
+    <div class="color-box" style="background-color: var(--rojo-ladrillo);">
+      <div class="color-sample" style="background-color: var(--rojo-ladrillo);"></div>
+      <strong>#D44D40</strong><br>
+      Rojo ladrillo (energía)
+    </div>
+    <div class="color-box" style="background-color: var(--rosa-claro);">
+      <div class="color-sample" style="background-color: var(--rosa-claro);"></div>
+      <strong>#F9D8D6</strong><br>
+      Rosa claro (amabilidad)
+    </div>
+    <div class="color-box" style="background-color: var(--coral);">
+      <div class="color-sample" style="background-color: var(--coral);"></div>
+      <strong>#ECAFA6</strong><br>
+      Coral (acogedor)
+    </div>
+    <div class="color-box" style="background-color: var(--verde-hoja);">
+      <div class="color-sample" style="background-color: var(--verde-hoja);"></div>
+      <strong>#B2BEAB</strong><br>
+      Verde hoja (tranquilidad, balance)
+    </div>
+    <div class="color-box" style="background-color: var(--verde-musgo); color: white;">
+      <div class="color-sample" style="background-color: var(--verde-musgo);"></div>
+      <strong>#737A57</strong><br>
+      Verde musgo (firmeza, confianza)
+    </div>
+    <div class="color-box" style="background-color: var(--terracota);">
+      <div class="color-sample" style="background-color: var(--terracota);"></div>
+      <strong>#D6714E</strong><br>
+      Terracota – Botones, títulos destacados
+    </div>
+    <div class="color-box" style="background-color: var(--verde);">
+      <div class="color-sample" style="background-color: var(--verde);"></div>
+      <strong>#A6A98D</strong><br>
+      Verde – Fondo del navbar
+    </div>
+    <div class="color-box" style="background-color: var(--arena);">
+      <div class="color-sample" style="background-color: var(--arena);"></div>
+      <strong>#F2E1CD</strong><br>
+      Arena – Fondo de secciones claras
+    </div>
+    <div class="color-box" style="background-color: var(--blanco);">
+      <div class="color-sample" style="background-color: var(--blanco);"></div>
+      <strong>#FFFFFF</strong><br>
+      Blanco – Fondo principal
+    </div>
+    <div class="color-box" style="background-color: var(--gris);">
+      <div class="color-sample" style="background-color: var(--gris);"></div>
+      <strong>#F8F8F8</strong><br>
+      Gris – Fondo neutro
+    </div>
+    <div class="color-box" style="background-color: var(--negro); color: white;">
+      <div class="color-sample" style="background-color: var(--negro);"></div>
+      <strong>#2B2B2B</strong><br>
+      Negro – Texto principal
+    </div>
+  </div>
+</body>
+</html>

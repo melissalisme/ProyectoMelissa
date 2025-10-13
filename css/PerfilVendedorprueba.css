@@ -1,0 +1,490 @@
+    html{
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    line-height: 1.4;
+    
+}
+:root {
+  --rojo-ladrillo: #D44D40;
+  --rosa-claro: #F9D8D6;
+  --coral: #ECAFA6;
+  --verde-hoja: #B2BEAB;
+  --verde-musgo: #737A57;
+  --terracota: #D6714E;
+  --verde: #A6A98D;
+  --arena: #F2E1CD;
+  --blanco: #FFFFFF;
+  --gris: #F8F8F8;
+  --negro: #2B2B2B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    color: #404040;
+    font-family: "Monserrat", sans-serif;
+}
+
+/*=====================================
+estilos de la utilidad
+Copiar esto
+=====================================*/
+.seccion-perfil-usuario .perfil-usuario-body,
+.seccion-perfil-usuario {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+}
+
+.seccion-perfil-usuario .perfil-usuario-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada {
+    display: block;
+    position: relative;
+    width: 90%;
+    height: 17rem;
+    background-image: linear-gradient(45deg,#ff2e2b,var(--terracota), #e77d5a);
+    border-radius: 0 0 20px 20px;
+    background-image:url(../img/perfiles/portada\ diptico.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada .boton-portada {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 25px;
+    background-color: rgba(0, 0, 0, .5);
+    color: #fff;
+    cursor: pointer;
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada .boton-portada i {
+    margin-right: 1rem;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar {
+    display: flex;
+    width: 250px;
+    height: 250px;
+    align-items: center;
+    justify-content: center;
+    border: 7px solid #FFFFFF;
+    background-color: #DFE5F2;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .2);
+    position: absolute;
+    bottom: -100px;
+    left: calc(50% - 110px);
+    z-index: 1;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    position: relative;
+    border-radius: 50%;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar .boton-avatar {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    border: 0;
+    background-color: #fff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .2);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    
+}
+.perfil-usuario-body{
+    margin-top: 60px;
+}
+.seccion-perfil-usuario .perfil-usuario-body {
+    width: 100%;
+    position: relative;
+    max-width: 900px;
+}
+
+.seccion-perfil-usuario .perfil-usuario-body .titulo {
+    display: block;
+    width: 100%;
+    font-size: 2.8em;
+    padding-bottom: 20px;
+    margin-bottom: 0.5rem;
+}
+
+.seccion-perfil-usuario .perfil-usuario-body .texto {
+    color: #848484;
+    font-size: 0.95em;
+}
+
+.seccion-perfil-usuario .perfil-usuario-footer,
+.seccion-perfil-usuario .perfil-usuario-bio {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .1);
+    background-color: #fff;
+    border-radius: 15px;
+    width: 100%;
+}
+
+.seccion-perfil-usuario .perfil-usuario-bio {
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+.botenes-bio{
+    margin: 0 auto;
+    padding: 10px;
+    align-items: center;
+}
+.BtnDatosPersonales i, .BtnAyuda i{
+    font-size:1.1rem ;
+    color: #FFFFFF;
+    margin-right: 20px;
+}
+.BtnAyuda, .BtnDatosPersonales {
+    justify-content: space-between;
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--rojo-ladrillo);
+    color: var(--blanco);
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-inline-start: 7px;
+  
+}
+
+.BtnAyuda:hover, .BtnDatosPersonales:hover {
+  background: var(--terracota);
+  transform: scale(1.05);
+}
+
+.seccion-perfil-usuario .lista-datos {
+    width: 50%;
+    list-style: none;
+}
+.perfil-usuario-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    line-height: 1.7rem;
+    margin-bottom: 30px;
+}
+.perfil-usuario-footer i{
+    margin-right: 15px;
+}
+.perfil-usuario-footer .PerfilTitulo{
+    font-size:24px;
+}
+.seccion-perfil-usuario .lista-datos li {
+    padding: 5px 0;
+}
+
+.seccion-perfil-usuario .lista-datos li>.icono {
+    margin-right: 1rem;
+    font-size: 11.5rem;
+    vertical-align: middle;
+}
+
+.seccion-perfil-usuario .redes-sociales {
+    position:relative;
+    top: 0;
+    right: calc(0px - 50px - 1rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.seccion-perfil-usuario .redes-sociales .boton-redes {
+    border: 0;
+    background-color: #fff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .2);
+    font-size: 1.3rem;
+}
+
+.seccion-perfil-usuario .redes-sociales .boton-redes+.boton-redes {
+    margin-top: .5rem;
+}
+
+.seccion-perfil-usuario .boton-redes.facebook {
+    background-color: #0905ff;
+}
+
+.seccion-perfil-usuario .boton-redes.twitter {
+    background-color: #00b3ff;
+}
+
+.seccion-perfil-usuario .boton-redes.instagram {
+    background: linear-gradient(45deg, #FF2DFD, #40A7FF);
+}
+/*-------------------STYLE PRODUCT------------------------------------------------------------
+------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------*
+
+
+
+
+
+
+* {
+    padding: 0;
+    margin: 0;
+font-family: "Monserrat",sans-serif;
+}
+body{
+    background-color: aliceblue;
+    padding: 20px;
+}
+
+.heading-1{
+    text-align: center;
+    font-weight: 500;
+    font-size: 3rem;
+}
+.top-productos{
+    display: flex;
+    flex-direction:column;
+    gap: 2rem;
+    margin-bottom: 3rem ;
+}
+/*PRODUCTOS*/
+.container-products{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(20rem,1fr));
+    gap: 3rem;
+}
+.card-product{
+    background-color: #FFFFFF;
+    padding: 2rem 3rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    box-shadow: 0 0 .2px rgba(0,0,0,.1);
+    
+}
+.container-img{
+    position: relative;
+} 
+.container-img img{
+    width: 100%;
+    height: 300px;
+    object-fit: cover; /* 🔹 recorta y centra la imagen sin deformarla */
+    display: block;
+    margin-bottom: 20px;
+}
+
+.content-card-product{
+    display: grid;
+    justify-items:center;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows:repeat(5, min-content) ;
+    row-gap: 1rem;
+}
+.stars{
+    grid-row: 1/2;
+    grid-column: 1/-1;
+}
+.stars i{
+    font-size:1.1rem ;
+    color: #ffcd38;
+}
+.descripproduct{
+    grid-row: 3/4;
+    grid-column: 1/-1;
+    text-align: justify;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300; /* Delgado */
+    font-size: 20px;
+    color: #424242;
+
+}
+.content-card-product h3{
+    grid-row:2/3;
+    grid-column:1/-1;
+    text-align: center;
+    justify-items: center;
+
+    font-family:"Montserrat", sans-serif;
+    font: weight 500px;;
+    font-size:  1.6em;
+    cursor: pointer;
+}
+.content-card-product h3:hover{
+    color:#D44D40;
+}
+.price{
+    align-self: center;
+    justify-content: center;
+    grid-row:4/5;
+    grid-column:1/-1;
+    font-size: 20px;
+}
+.btn-1 {
+    align-self: center;
+    grid-row:5/6 ;
+    grid-column:1/-1;
+    justify-content: center;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #F55452, #ff7675);
+    color: #fff;
+
+    font-size: 16px;
+    font-weight: 500;
+
+
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn-1:hover {
+    align-self: center;
+    background: linear-gradient(135deg, #ff6b6b, #ff8787);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0l 6px 14px rgba(0,0,0,0.2);
+}
+
+.btn-1:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.button-group{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    position: absolute;
+    top:0;
+    right:-3rem;
+    z-index: -1;
+    transition:all .4s ease;
+}
+.button-group span{
+    border: 1px solid;
+    padding: .8rem;
+
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:all .4s ease;
+}
+.button-group span:hover{
+    background-color: #F55452 ;
+    color: #FFFFFF;
+    border: none;
+}
+.card-product:hover .button-group{
+    z-index: 0;
+    right: -1rem;
+}
+
+
+@media (max-width: 1200px) and (min-width: 1025px) {
+.container-img img{
+height: 350px;
+}
+}
+@media(max-width: 1024px) {
+.container-img img{
+height: 300px;
+}
+}
+
+/* Responsive: tablet pequeña / móvil grande */
+@media(max-width: 768px) {
+.container-img img{
+height: 450px;
+}
+}
+
+/* Responsive: móvil pequeño */
+@media(max-width: 500px) {
+.container-img img{
+height: 400px;
+}
+}
+@media(max-width: 400px) {
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* adactacion a dispositivos */
+@media (max-width: 750px) {
+    .seccion-perfil-usuario .lista-datos {
+        width: 100%;
+    }
+
+    .seccion-perfil-usuario .perfil-usuario-portada,
+    .seccion-perfil-usuario .perfil-usuario-body {
+        width: 95%;
+    }
+
+    .seccion-perfil-usuario .redes-sociales {
+        position: relative;
+        flex-direction: row;
+        width: 100%;
+        left: 0;
+        text-align: center;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        align-items: center;
+        justify-content: center
+    }
+
+    .seccion-perfil-usuario .redes-sociales .boton-redes+.boton-redes {
+        margin-left: 1rem;
+        margin-top: 0;
+    }
+}

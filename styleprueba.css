@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
+
+
+.montserrat-<uniquifier> {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+* {
+  font-family: "Montserrat", sans-serif;
+  margin: 0; 
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+}
+.vlebdescrip {
+  font-family:"Montserrat", sans-serif;
+  text-align: justify;
+  font-size: 18px;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.header {
+width: 100%;
+height: calc(100vh); 
+box-sizing: border-box;
+
+  background-image:url(../img/FONDO.png); ;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* ===== MENU ===== */
+:root{
+  --menu-padding-x: 40px;
+  --menu-gap-rows: 10px;
+  --menu-top-padding: 12px;
+  --logo-width: 10px;
+}
+
+
+/* ===== MENÚ DE DOS FILAS ===== */
+.menu{
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  background: #fff;
+  z-index: 1000;
+
+  display: grid;
+  grid-template-rows: auto auto; /* Fila 1 (top-row) + Fila 2 (navbar) */
+  row-gap: 10px;
+  padding: 12px 40px 10px 40px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+
+/* FILA 1 */
+.top-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* deja espacio entre buscador y sociales */
+  position: relative;             /* para centrar el logo con absolute */
+  min-height: 60px;
+}
+
+/* Logo centrado real */
+.logo{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-block;
+  line-height: 0;
+}
+.logo img{
+  width:70px;
+  height: auto;
+}
+
+/* BUSCADOR  */
+.search{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 600px
+}
+.search input{
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 999px;
+  flex: 1 1 240px; /* permite crecer hasta donde haya espacio */
+  outline: none;
+}
+.search button{
+  padding: 10px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #F55452;
+  color: #fff;
+  cursor: pointer;
+}
+.search button:hover{
+  background: #E56820;
+}
+
+/* Sociales (derecha) */
+.socials-1 img{
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+/* FILA 2: Navbar */
+.navbar ul{
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  padding-top: 6px;
+  flex-wrap: wrap;
+}
+.navbar a{
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  color: #000;
+  padding-bottom: 6px;
+  transition: .10s;
+}
+.navbar a:hover{
+  color: #424242;
+  border-bottom: 4px solid #2e2e2e;
+}
+
+
+/* ===== HEADER CONTENT ===== */
+.header-content {
+
+  margin-top: 200px;   /* para que no se esconda detrás del menú fijo */
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  width: 1000px;
+}
+.headerimg{
+  width: 70%;
+  grid-column: 2/2;
+  background-color: #FFFFFF
+}
+.headerimg .logoheader{
+  width: 400px;
+}
+.header-txt {
+  grid-column: 1/2;
+  padding-right:30px;
+}
+
+.header-txt h1 {
+  font-size: 150px;
+  line-height: 90px;
+  color:#451814; /* corregido */
+  margin-bottom: 105px;
+}
+
+
+.btn-1 {
+  display: inline-block;
+  padding: 13px 30px;
+  background-color: #F55452;
+  color: #FFFFFF;
+  border-radius: 25px;
+  font-size: 18px;
+  transition: 0.3s;
+  margin-left: 100px;
+}
+
+.btn-1:hover {
+  background-color: #E56820;
+}
+
+.header-img {
+  width: 50%;
+  text-align: center;
+}
+
+.header-img img {
+  width: 500px;
+}
+
+.CategoriasTitulo{
+  padding-top: 100px;
+  text-align: center;
+  font-size: 30px;
+  padding-bottom: 60px;
+}
+
+.cattexto{
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400; /* Delgado */
+  padding: 20px;
+  margin: 0;
+  font-size: 20px;
+  color: #424242;
+  height: 60px;
+}
+.cattxtdescrip{
+  text-align: justify;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300; /* Delgado */
+  padding: 0px 20px 20px 20px;
+  margin: 0;
+  font-size: 15px;
+  color: #424242;
+}
+.cattexto, .cattxtdescrip {
+  flex-grow: 1;        /* ocupa el espacio libre */
+  overflow: hidden;    /* evita que se desborde */
+}
+.catimagen{
+  height: 300px; 
+  object-fit: cover;
+  margin: 0;
+  width: 100%;
+
+}
+.container-carousel {
+
+  border-radius: 20px;
+  padding: 10px 10.2%;
+  width: 100%;
+  background-color: #FFFFFF;
+  height: 100%;
+}
+
+
+.carousel{
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 3em auto;
+    display:flex;
+    gap:1em;
+    scroll-behavior: smooth;
+    anchor-name: --carousel;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; 
+    scroll-marker-group: before;
+}
+.carousel::scroll-marker-group{
+    display: flex;
+    justify-content: center;
+    gap: .5em;
+        }
+.card::scroll-marker{
+    content: '';
+    height: 5px;
+    width: 16px;
+    background-color: #2e2e2e;
+    border-radius: 8px;
+
+}
+.card::scroll-marker:target-current{
+    background-color: #c8c8c8;
+}
+.carousel::-webkit-scrollbar{
+    display:none;
+}
+
+/* Botones de desplazamiento */
+.carousel::scroll-button(right),.carousel::scroll-button(left){
+  font-family: "Montserrat", sans-serif;
+  color: rgb(14, 14, 14);
+  font-weight: 600px;
+  text-align: center;
+  font-size: 40px;
+
+
+  content: '>';
+  width: 1.4em;
+    border: none;
+    background-color: transparent;
+    cursor:pointer;
+    position: fixed;
+
+    position-anchor: --carousel;
+    position-area:right center;
+}
+.carousel::scroll-button(right){
+  margin-left: 10px;
+ translate:-50%;
+  padding:0px 20px 5px 12px;
+}
+.carousel::scroll-button(left){
+  padding:0 0px 5px 9px;
+    content: '<';
+    position-area: left center;
+    
+}
+.carousel::scroll-button(right):disabled, .carousel::scroll-button(left):disabled{
+    opacity: 0.5;
+    cursor: auto;
+    color: #767676;
+}
+.card{
+    scroll-snap-align:start;
+    flex: 0 0 20em;
+    aspect-ratio: 5/3;
+    /*background-color:#D44D40;*/
+    padding: 0em;
+    border-radius: 30px;
+    text-align: center;
+    align-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+
+
+@media (max-width: 1200px) and (min-width: 1025px) {
+    .card {
+        flex: 0 0 29%; /* 3 tarjetas visibles aproximadamente */
+    }
+}
+@media(max-width: 1024px) {
+    .card {
+        flex: 0 0 45%; /* 2 tarjetas visibles */
+    }
+}
+
+/* Responsive: tablet pequeña / móvil grande */
+@media(max-width: 768px) {
+    .card {
+        flex: 0 0 50%; /* casi una tarjeta completa, centrada */
+        justify-content: center;
+    }
+}
+
+/* Responsive: móvil pequeño */
+@media(max-width: 500px) {
+    .container-carousel {
+        padding: 0 8%;
+    }
+    .carousel {
+        gap: 0;
+    }
+    .card {
+        flex: 0 0 90.3%; /* solo una tarjeta por pantalla */
+    }
+}
+@media(max-width: 400px) {
+    .container-carousel {
+        padding: 0 5%; /* menos padding para aprovechar el ancho */
+    }
+    .carousel {
+        gap: 0.5em; /* un pequeño espacio entre tarjetas */
+    }
+    .card {
+        flex: 0 0 100%; /* siempre una tarjeta por pantalla */
+    }
+}
