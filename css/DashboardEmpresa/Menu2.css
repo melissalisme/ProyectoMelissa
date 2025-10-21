@@ -246,6 +246,42 @@ table {
   color: #451814;
 }
 
+/* ==== ESTILO PARA LAS CATEGORÍAS (checkboxes) ==== */
+.productos-vende {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Se adaptan según el espacio */
+  gap: 10px 20px; /* Espaciado entre columnas y filas */
+  margin-top: 10px;
+  background-color: #fffdfb;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  max-width: 100%; /* Evita que se desborde */
+  box-sizing: border-box;
+}
+
+.productos-vende label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #451814;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.productos-vende input[type="checkbox"] {
+  accent-color: #F55452; /* Color del check */
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+.productos-vende label:hover {
+  color: #E56820; /* Color cuando pasas el mouse */
+}
+
+
+
 .contenedor2 button {
   width: 100%;
   padding: 12px;
@@ -262,3 +298,4 @@ table {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0,0,0,0.2);
 }
+

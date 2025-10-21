@@ -21,6 +21,10 @@
                 session_start();
                 include('../conexion.php');
                 $fotoPerfil=$_SESSION['fotoPerfil'];
+
+                $LinkTikTok=$_SESSION['LinkTikTok'];
+                $LinkInstagram=$_SESSION['LinkInstagram'];
+                $LinkFacebook=$_SESSION['LinkFacebook']; 
                 ?>
                   <img src="../images/<?php echo $fotoPerfil; ?>" alt="img-avatar">
                     <button type="button" class="boton-avatar">
@@ -41,8 +45,15 @@
                  $nombreUsuario=$_SESSION['usuario'];
                 $fotoPerfil=$_SESSION['fotoPerfil'];
 
+
+                
+
+                            
                 echo "<h3 class='titulo'>".$nombreUsuario."</h3>";
                 echo "<p class='texto'>"."Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."."</p>";
+
+
+
                 ?>
                     <div class="botenes-bio">
                         
@@ -54,10 +65,132 @@
                                 <i class="fa-solid fa-user"></i>
                             Ayuda
                             </a>
+                             <?php
+                             echo'<a href="../Index.php" class="BtnAyuda">Inicio<i class=""></i>';
+                            ?>
+                            </a>
                     </div>
             </div>
+            <!--  Formulario Cambiar Datos -->
+            <div class="perfil-usuario-cambiar">
+                        <div class="contenedor2">
+                        <div class="formulario">
+                          
+                                
+                                    <table class="2">
+                                        <tr>
+                                            <td colspan="2">
+                                                <div>
+                                                    <h2>Editar Perfil</h2>
+                                                </div>
+                                            </td>
+                                        </tr> 
+
+                                <!-- Foto de Perfil -->
+                                  <form action="ModificarPerfil/ModificarFoto.php" method="post" enctype="multipart/form-data" >
+                                        <tr>
+                                            <td>
+                                                <div class="input-contenedor2">
+                                                    <i class="las la-calendar"></i>
+                                                    <input type="file" name="foto" value="<?php echo$fotoPerfil?>">
+                                                    <label for="foto">Foto de Perfil</label>
+                                                </div>
+                                            </td>
+                                              <td>
+                                                <div class="actions">
+                                                <button type="submit" name="accion" value="modificar">
+                                                    <span class="las la-edit"></span>
+                                                </button>
+                                                <button type="submit" name="accion" value="eliminar">
+                                                    <span class="las la-trash-alt"></span>
+                                                </button>
+                                            </div>                                              
+                                            </td>
+                                        </tr>
+                                    </form>
+                                <!-- Links de Redes Sociales -->
+                                        <!-- Tik Tok-->
+                                    <form action="ModificarPerfil/ModificarTikTok.php" method="post" enctype="multipart/form-data" >
+                                        <tr>
+                                            <td >
+                                                <div class="input-contenedor2" >
+                                                    <i class="la la-folder"></i>
+                                                    <input type="text" name="LinkTikTok"value="<?php echo$LinkTikTok?>">
+                                                    <label for="descripción">Link de Tik Tok</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="actions">
+                                                    <button type="submit" name="accion" value="modificar">
+                                                        <span class="las la-edit"></span>
+                                                    </button>
+                                                    <button type="submit" name="accion" value="eliminar">
+                                                        <span class="las la-trash-alt"></span>
+                                                    </button>
+                                                </div>                                              
+                                            </td>
+                                        </tr>
+                                    </form>
+                                        <!-- Instagram -->
+                                    <form action="ModificarPerfil/ModificarInstagram.php" method="post" enctype="multipart/form-data" >
+                                        <tr>
+                                            <td>
+                                                <div class="input-contenedor2" >
+                                                    <i class="la la-folder"></i>
+                                                    <input type="text" name="LinkInstagram"value="<?php echo$LinkInstagram?>">
+                                                    <label for="descripción">Link de Instagram</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="actions">
+                                                    <button type="submit" name="accion" value="modificar">
+                                                        <span class="las la-edit"></span>
+                                                    </button>
+                                                    <button type="submit" name="accion" value="eliminar">
+                                                        <span class="las la-trash-alt"></span>
+                                                    </button>
+                                                </div>                                              
+                                            </td>
+                                        </tr>
+                                     </form>
+                                        <!-- Facebook -->
+                                    <form action="ModificarPerfil/ModificarFacebook.php" method="post" enctype="multipart/form-data" >
+
+                                        <tr>
+                                            <td>
+                                                <div class="input-contenedor2" >
+                                                    <i class="la la-folder"></i>
+                                                    <input type="text" name="LinkFacebook"value="<?php echo$LinkFacebook?>">
+                                                    <label for="descripción">Link de Facebook</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="actions">
+                                                    <button type="submit" name="accion" value="modificar">
+                                                        <span class="las la-edit"></span>
+                                                    </button>
+                                                    <button type="submit" name="accion" value="eliminar">
+                                                        <span class="las la-trash-alt"></span>
+                                                    </button>
+                                                </div>                                              
+                                            </td>
+                                        </tr>
+                                     </form>
+                                <!-- Botones -->
+                                       
+                                    </table>
+                                            
+                                </form>
+                        </div>
+                      </div>
+
+
+                    </div>
 <!------------------------------------------------------------------------------------------->
 
+
+
+             
 
             <div class="perfil-usuario-footer">
                 <h3 class="PerfilTitulo"> Perfil</h3>
@@ -85,10 +218,12 @@
             </div>
 
 
-            <div class="redes-sociales">
-                <a href="" class="boton-redes facebook fab fa-facebook-f"><i class="icon-facebook"></i></a>
-                <a href="" class="boton-redes twitter fab fa-twitter"><i class="icon-twitter"></i></a>
-                <a href="" class="boton-redes instagram fab fa-instagram"><i class="icon-instagram"></i></a>
+           <div class="redes-sociales">
+                <?php
+                echo'<a href="'.$LinkFacebook.'" class="boton-redes facebook fab fa-facebook-f"><i class="icon-facebook"></i></a>';
+                echo'<a href="'.$LinkTikTok.'" class="boton-redes tiktok fab fa-tiktok"><i class="icon-tiktok"></i></a>';
+                echo'<a href="'.$LinkInstagram.'" class="boton-redes instagram fab fa-instagram"><i class="icon-instagram"></i></a>';
+                ?>
             </div>
         </div>
     </section>

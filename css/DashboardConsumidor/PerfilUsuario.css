@@ -105,6 +105,7 @@ Copiar esto
     border-radius: 50%;
 }
 
+
 .seccion-perfil-usuario .perfil-usuario-avatar .boton-avatar {
     position: absolute;
     left: -2px;
@@ -137,7 +138,8 @@ Copiar esto
 }
 
 .seccion-perfil-usuario .perfil-usuario-footer,
-.seccion-perfil-usuario .perfil-usuario-bio {
+.seccion-perfil-usuario .perfil-usuario-bio,
+.seccion-perfil-usuario .perfil-usuario-cambiar  {
     display: flex;
     flex-wrap: wrap;
     padding: 1.5rem 2rem;
@@ -253,6 +255,153 @@ Copiar esto
 .seccion-perfil-usuario .boton-redes.instagram {
     background: linear-gradient(45deg, #FF2DFD, #40A7FF);
 }
+.seccion-perfil-usuario .boton-redes.tiktok{
+    background-color: #000; /* fondo negro */
+   
+}
+
+
+
+/*PERFIL CABIAR FORM*/
+.seccion-perfil-usuario .perfil-usuario-cambiar {
+    width: 100%;
+    position: relative;
+    max-width: 900px;
+    margin-bottom: 20px;
+}
+.perfil-usuario-cambiar {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    line-height: 1.7rem;
+    
+}
+.formulario{
+    background-color: white;
+    display: flex;             /* Flexbox para centrar */
+    justify-content: center;   /* Centra horizontal */
+    align-items: center;     
+    border-radius: 18px;
+}
+.contenedor2 h2 {
+  font-size: 1.6rem;
+  color:#451814;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-spacing: 20px;
+}
+
+.input-contenedor2 {
+  position: relative;
+  width: 100%;
+}
+
+.input-contenedor2 input {
+  width: 100%;
+  padding: 20px 40px 20px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.3s ease;
+}
+.input-contenedor2 input:focus {
+  border-color: #451814;
+  
+}
+.input-contenedor2 label {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  font-size: 0.75rem;
+  color:#451814;
+  background: #fff;
+  padding: 0 4px;
+}
+.input-contenedor2 i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #451814;
+}
+.input-contenedor2 textarea {
+    width: 100%;
+    padding: 20px 40px 20px 12px; /* igual que los inputs */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: "Montserrat", sans-serif;
+    outline: none;
+    transition: border 0.3s ease;
+    resize: vertical; /* permite cambiar altura si quieres */
+    background-color: #fff; /* mismo fondo que los inputs */
+}
+
+.input-contenedor2 textarea:focus {
+    border-color: #451814; /* igual que los inputs */
+}
+
+.input-contenedor2 textarea + label {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    font-size: 0.75rem;
+    color: #451814;
+    background: #fff;
+    padding: 0 4px;
+}
+
+.contenedor2 button {
+  margin-right:7px;
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #F55452, #ff7675);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+}
+.contenedor2 button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+
+
+.actions{
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* adactacion a dispositivos */
 @media (max-width: 750px) {

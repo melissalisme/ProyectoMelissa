@@ -424,15 +424,14 @@ Copiar esto
     background-color: #0905ff;
 }
 
-.seccion-perfil-usuario .boton-redes.twitter {
-    background-color: #00b3ff;
+.seccion-perfil-usuario .boton-redes.tiktok{
+    background-color: #000; /* fondo negro */
+   
 }
 
 .seccion-perfil-usuario .boton-redes.instagram {
     background: linear-gradient(45deg, #FF2DFD, #40A7FF);
 }
-
-
 
 /*PERFIL CABIAR FORM*/
 .seccion-perfil-usuario .perfil-usuario-cambiar {
@@ -529,9 +528,9 @@ table {
 }
 
 .contenedor2 button {
-  width: 100%;
-  padding: 12px;
-  border-radius: 25px;
+  margin-right:7px;
+  padding: 15px;
+  border-radius: 10px;
   border: none;
   background: linear-gradient(135deg, #F55452, #ff7675);
   color: #fff;
@@ -539,6 +538,7 @@ table {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  
 }
 .contenedor2 button:hover {
   transform: translateY(-2px);
@@ -547,8 +547,18 @@ table {
 
 
 
+.actions{
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
 
-
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
 
 

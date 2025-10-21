@@ -1,0 +1,424 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  line-height: 1.5;
+}
+
+:root {
+  --rojo-ladrillo: #D44D40;
+  --rosa-claro: #F9D8D6;
+  --coral: #ECAFA6;
+  --verde-hoja: #B2BEAB;
+  --verde-musgo: #737A57;
+  --terracota: #D6714E;
+  --verde: #A6A98D;
+  --arena: #F2E1CD;
+  --blanco: #FFFFFF;
+  --gris: #F8F8F8;
+  --negro: #2B2B2B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: #333;
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--gris);
+}
+
+/* ===== PERFIL USUARIO ===== */
+.seccion-perfil-usuario,
+.seccion-perfil-usuario .perfil-usuario-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Portada */
+.seccion-perfil-usuario .perfil-usuario-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada {
+  width: 90%;
+  height: 17rem;
+  border-radius: 0 0 20px 20px;
+  background-image: url(../../img/perfiles/portada\ diptico.jpg);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5));
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada .boton-portada {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: rgba(0, 0, 0, 0.55);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  color: var(--blanco);
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  transition: background 0.3s ease, transform 0.2s ease;
+  z-index: 1;
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada .boton-portada:hover {
+  background-color: rgba(0, 0, 0, 0.75);
+  transform: scale(1.05);
+}
+
+/* Avatar */
+.seccion-perfil-usuario .perfil-usuario-avatar {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 6px solid var(--blanco);
+  background-color: #e9ecef;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  bottom: -100px;
+  left: calc(50% - 115px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar .boton-avatar {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border: none;
+  background: var(--rojo-ladrillo);
+  color: var(--blanco);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar .boton-avatar:hover {
+  background: var(--terracota);
+  transform: scale(1.1);
+}
+
+/* Cuerpo del perfil */
+.perfil-usuario-body {
+  margin-top: 120px;
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+}
+
+.perfil-usuario-bio {
+  background-color: var(--blanco);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.perfil-usuario-bio .titulo {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--negro);
+  margin-bottom: 0.5rem;
+}
+
+.perfil-usuario-bio .texto {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Botones */
+.botenes-bio {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.BtnAyuda,
+.BtnDatosPersonales {
+  background: var(--rojo-ladrillo);
+  color: var(--blanco);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.BtnAyuda:hover,
+.BtnDatosPersonales:hover {
+  background: var(--terracota);
+  transform: scale(1.05);
+}
+
+.BtnAyuda i,
+.BtnDatosPersonales i {
+  font-size: 1.1rem;
+  color: var(--blanco);
+}
+
+/* Redes sociales */
+.seccion-perfil-usuario .redes-sociales {
+  position: absolute;
+  top: 0.5rem;
+  right: -4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.seccion-perfil-usuario .redes-sociales .boton-redes {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.boton-redes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.boton-redes.facebook {
+  background-color: #1877f2;
+}
+
+.boton-redes.instagram {
+  background: linear-gradient(45deg, #ff2dfd, #40a7ff);
+}
+
+.boton-redes.tiktok {
+  background-color: #000000;
+  color: #fff;
+}
+
+
+
+
+/*----------------------------------PRODUCTOS CATALOGO------------------------*/
+
+.heading-1{
+    
+    text-align: center;
+    font-weight: 500;
+    font-size: 2rem;
+}
+/* ------------------ CATÁLOGO ------------------ */
+.top-productos{
+    padding: 40px;
+    display: flex;
+    flex-direction:column;
+    gap: 2rem;
+    margin-bottom: 0rem ;
+    width: 100%;
+}
+/*PRODUCTOS*/
+
+
+
+.container-products {
+  margin-top: 40px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 17rem)); 
+    justify-content: center; 
+    gap: 3rem;
+    margin-left: 0;
+}
+.card-product{
+background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card-product:hover {
+  transform: translateY(-6px);
+}
+.container-img{
+    position: relative;
+} 
+.container-img img{
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 40px;
+  padding: 0;
+
+  width: 100%;          /* Ocupa todo el ancho de su columna*/
+    /* Opcional: ancho máximo del contenedor */
+  height: 240px;        /* Alto fijo */
+}
+
+.content-card-product{
+  padding: 20px;
+    display: grid;
+    justify-items:center;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows:repeat(5, min-content) ;
+    row-gap: 1rem;
+}
+.stars{
+    grid-row: 1/2;
+    grid-column: 1/-1;
+}
+.stars i{
+    font-size:1.1rem ;
+    color: #ffcd38;
+    
+}
+.descripproduct{
+    grid-row: 3/4;
+    grid-column: 1/-1;
+    text-align: justify;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300; /* Delgado */
+    font-size: 20px;
+    color: #424242;
+
+}
+.content-card-product h3{
+    grid-row:4/5;
+    grid-column:1/-1;
+    text-align: center;
+    justify-items: center;
+
+    font-family:"Montserrat", sans-serif;
+    font: weight 500px;;
+    font-size:  1.6em;
+    cursor: pointer;
+}
+.content-card-product h3:hover{
+    color:#D44D40;
+}
+.price{
+    align-self: center;
+    justify-content: center;
+    grid-row:6/7;
+    grid-column:1/-1;
+    font-size: 20px;
+}
+.btn-1 {
+    align-self: center;
+    grid-row:5/6 ;
+    grid-column:1/-1;
+    justify-content: center;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #F55452, #FF7675);
+    color: #fff;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn-1:hover {
+    align-self: center;
+    background: linear-gradient(135deg, #ff6b6b, #ff8787);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0l 6px 14px rgba(0,0,0,0.2);
+}
+
+.btn-1:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.button-group{
+   position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s ease;
+}
+.button-group span{
+    background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;;
+}
+.button-group span:hover {
+  background: #F55452;
+  color: #fff;
+}
+.card-product:hover .button-group {
+  opacity: 1;
+  transform: translateX(0);
+}
+.button-group span:hover{
+    background-color: #F55452 ;
+    color: #FFFFFF;
+    border: none;
+}
+.card-product:hover .button-group{
+    z-index: 0;
+    right: -1rem;
+}

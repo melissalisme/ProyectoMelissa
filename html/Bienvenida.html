@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VLEP</title>
     <!--CSSSS-->
-    <link rel="stylesheet" href="../css/Index.css">
+    <link rel="stylesheet" href="../css/Bienvenida.css">
 
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,62 +22,72 @@
     <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
 </head>
 <header class="header">
-    <!-- MENÚ DE DOS FILAS -->
-    <div class="menu container">
-        <!-- FILA 1: Buscador (izq) + Logo centrado + sociales (der) -->
-        <div class="top-row">
-    <form class="search" role="search" aria-label="Buscar en VLEB" method="get"  action="Categorias.php">
-        <input type="search" placeholder="Buscar productos…" name="busqueda" value="<?php echo $_REQUEST['nombre'] ?? ''; ?>">
-        <input type="hidden" name="modulo" value="productos">
+   <div class="menu">
+    <div class="top-row">
+      <form class="search">
+        <input type="text" placeholder="Buscar productos..." />
         <button type="submit">Buscar</button>
-    </form>
+      </form>
 
-    <a href="#" class="logo" aria-label="Ir al inicio">
+      <a href="#" class="logo">
         <img src="../img/Logos/VLEB-FINALBLANCO.png" alt="VLEB">
-    </a>
+      </a>
 
-    <div class="top-right">
-        <div class="socials-1">
-            <a href="#"><img src="../img/r1.svg" alt=""></a>
-            <a href="#"><img src="../img/r2.svg" alt=""></a>
-            <a href="#"><img src="../img/r3.svg" alt=""></a>
+      <div class="socials-1">
+        <img src="../img/r1.svg" alt="">
+        <img src="../img/r2.svg" alt="">
+        <img src="../img/r3.svg" alt="">
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li class="pestaña"><a href="../php/Index.php">INICIO</a></li>
+        <li class="pestaña"><a href="#">AYUDA</a></li>
+        <li class="pestaña"><a href="#">MAS SOBRE NOSOTROS</a></li>
+        <li class="pestaña"><a href="#">LIKES</a></li>
+        <li class="pestaña"><a href="#">CATEGORIAS</a></li>
+        <li><a href="#" class="btn-Ingresar">Ingresar</a></li>
+      </ul>
+    </nav>
+  </div>
+<!--HASTA AQUI-->
+    <div class="header-content-row">
+    <div class="header-content container">
+        <h1>Bienvenido a V.L.E.P.</h1>
+        <div class="header-txt">
+            <p class="vlebdescrip">
+                Somos <strong>V.L.E.P.</strong> una plataforma que impulsa a las microempresas paceñas, conectando emprendedores con compradores de forma rápida y sencilla.
+            </p>
         </div>
-        <div class="top-right-buttons">
-            <a href="../php/IniciarSesion.php" class="btn-Ingresar">Ingresar</a>
-            <a href="../php/CrearCuenta.php" class="btn-Ingresar">Crear cuenta</a>
+    </div>
+    <div class="header-content container">
+            <h1>¿Qué Hacemos?</h1>
+            <div class="header-txt">
+            <p class="vlebdescrip">
+                Ayudamos a mostrar y localizar productos mediante filtros inteligentes, mejorando la visibilidad y las ventas de los negocios locales.
+            </p>
         </div>
     </div>
 </div>
-
-        <!-- FILA 2: Navbar -->
-        <nav class="navbar">
-    <ul>
-        <li><a href="#">Inicio</a></li>
-        <li><a href="#">Ayuda</a></li>
-        <li><a href="#">Más Sobre Nosotros</a></li>
-        <li><a href="#">Likes</a></li>
-        <li><a href="#">Categorías</a></li>
-    </ul>
-</nav>
-    </div>
-<!--HASTA AQUI-->
-    <div class="header-content container">
-        
-        <div class="header-txt">
-        <h1>VLEB
-        </h1>
-
+         <div class="header-content container card-video-destacada">
+    <h1>VLEB</h1>
+    <div class="header-txt">
         <p class="vlebdescrip">
-        Descubre productos únicos y apoya a microempresas locales de La Paz.
+            Descubre productos únicos y apoya a microempresas locales de La Paz.
         </p>
+    </div>
+    <div class="headerimg">
+        <video controls class="video-destacado" poster="../img/poster-video.jpg">
+            <source src="../videos/vleb-presentacion.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+    </div>
+    <div class="boton-informacion">
         <a href="#" class="btn-1">Información</a>
     </div>
-        
-    <div class="headerimg">
-        <img class="logoheader" src="../img/Logos/VLEB-FINALBLANCO.png" alt="">
-    </div>
-
-    </div>
+</div>
+    
     </header>
     <div class="categorias">
     <div class="container-carousel">

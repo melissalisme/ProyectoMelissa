@@ -1,0 +1,151 @@
+@import url('Menu.css');
+/* ------------------ RESET ------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ------------------ CONTENEDOR TABLA ------------------ */
+.table {
+  width: 90%;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* ------------------ HEADER ------------------ */
+.table__header {
+  background: #f9f9f9;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.table__header h2 {
+  font-size: 1.5rem;
+  color: #451814;
+  font-weight: 600;
+}
+
+.table__header .input-group {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  padding: 6px 12px;
+  transition: 0.3s ease;
+}
+
+.table__header .input-group:hover {
+  border-color: #451814;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.table__header .input-group input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.table__header .input-group img {
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+}
+
+/* ------------------ TABLA ------------------ */
+.table__body {
+  margin-top: 0;
+  overflow-x: auto;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: #451814;
+  color: #fff;
+}
+
+.table thead th {
+  padding: 12px;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.table tbody tr {
+  transition: background 0.3s ease;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.table tbody tr:hover {
+  background: #f5eaea;
+}
+
+.table tbody td {
+  padding: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #eee;
+}
+
+/* ------------------ ACCIONES ------------------ */
+.actions a {
+  margin-right: 8px;
+  color: #451814;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.actions a:hover {
+  color: #D44D40;
+}
+
+/* ------------------ BOTÓN AGREGAR ------------------ */
+.add {
+  padding: 16px;
+  text-align: right;
+}
+
+.add button {
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(135deg, #F55452, #FF7675);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #ff6b6b, #ff8787);
+}
+
+.add button a {
+  color: #fff;
+  text-decoration: none;
+}

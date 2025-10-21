@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <title>Iniciar Sesión</title>
   <link rel="stylesheet" href="../css/IniciarSesion.css">
+
+  <!---LIBRERIA PARA PONER SCRIPTS DE ALERTAS--->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
   <div class="container">
@@ -12,22 +15,61 @@
     <div class="form-box">
       <h2>Iniciar Sesión</h2>
       <hr>
-      <?php
-      if (isset($_GET['error'])){
-      ?>
 
-      <p class="error">
+     <!-- IniciarSesion.php -->
+<?php 
+if(isset($_GET['error'])){ ?>
+<script>
+Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Usuario o ontraseña incorrecta",
+  confirmButtonColor:'#F55452',
+});
+</script>
+<?php } ?>
 
-      <?php
-      echo $_GET['error']
-      ?>
 
-      </p>
-      l
-      <?php
-      }
-      ?>
+<?php 
+if(isset($_GET['estado'])){ 
+  if($_GET['estado']=="pendiente"){
+  ?>
+<script>
+Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Su solicitud aún está pendiente de aprobación. Por favor, espere mientras la revisamos.",
+  confirmButtonColor:'#F55452',
+});
+</script>
+<?php }elseif($_GET['estado']=="rechazada"){?>
+
+  <script>
+Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Su solicitud de cuenta fue rechazada. Por favor, contacte con soporte para más información.",
+  confirmButtonColor:'#F55452',
+});
+</script>
+
+<?php }elseif($_GET['estado']=="banneada"){?>
+ <script>
+Swal.fire({
+  icon: "error",
+  title: "Cuenta bloqueada",
+  text: "Su empresa ha sido bloqueada y no puede acceder a la plataforma. Por favor, contacte con soporte para más información.",
+  confirmButtonColor:'#F55452',
+});
+</script>
+
+
+<?php }else{?>
+<?php }
+}
+?>
       <hr>
+
 
       <form action="Login.php" method="POST">
         <label>Nombre de Usuario</label>
@@ -41,7 +83,7 @@
 
  
       <div class="google-login">
-        <a href="google_login.php">Iniciar con Google</a>
+        <a href="google_login.php" id="btn_session">Iniciar con Google</a>
       </div>
 
      
@@ -56,4 +98,14 @@
   </div>
 </body>
 </html>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+</html>
