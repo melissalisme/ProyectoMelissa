@@ -18,6 +18,7 @@
                    
                     
                     $fotoPerfil=$_SESSION['fotoPerfil'];
+                     $nombre=$_SESSION['nombre'];
                     ?>
     <!-- Sidebar -->
     <input type="checkbox" id="menu-toggle">
@@ -29,12 +30,13 @@
     <div class="side-content">
         <div class="profile">
        <img class="profile-img" src="../images/<?php echo $fotoPerfil; ?>" alt="Perfil"> 
-        <h4>Eva Garcia</h4>
+        <h4><?php echo $nombre; ?></h4>
         <a href="#">Editar Perfil</a>
         </div>
 
         <div class="side-menu">
         <ul>
+            <li><a href="../Index.php"><span class="fa-solid fa-house"></span><small>Inicio</small></a></li>
             <li><a href="PerEmpresa.php"><span class="las la-home"></span><small>Mi Perfil</small></a></li>
             <li><a href="DatosEmpresa.php" ><span class="las la-user-alt"></span><small>Informacion de la Empresa</small></a></li>
             <li><a href="Catalogo.php"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>
@@ -144,11 +146,6 @@
                                 <td>
                                     <div>
                                         <button type="submit">Registrar</button>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div>
-                                        <button type="reset">Limpiar</button>
                                     </div>
                                 </td>
                             </tr>

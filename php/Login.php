@@ -74,6 +74,7 @@ if (isset($_POST['usuario']) && isset($_POST['password'])) {
         $_SESSION['LinkTikTok']=$row['linkTikTok'];
         $_SESSION['LinkInstagram']=$row['linkInstagram'];
         $_SESSION['LinkFacebook']=$row['linkFacebook'];
+        
 
         header("Location:DashboardConsumidor/PerfilUsuarioMio.php");
         exit();
@@ -165,6 +166,8 @@ if (isset($_POST['usuario']) && isset($_POST['password'])) {
         $_SESSION['LinkTikTok']=$rowEmpresa['linkTikTok'];
         $_SESSION['LinkInstagram']=$rowEmpresa['linkInstagram'];
         $_SESSION['LinkFacebook']=$rowEmpresa['linkFacebook'];
+        $_SESSION['direccion']=$row['direccionEmpresa'];
+
         
         
        

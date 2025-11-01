@@ -39,6 +39,9 @@
 
         <div class="side-menu">
         <ul>
+          
+          <li><a href="../Index.php"><span class="fa-solid fa-house"></span><small>Inicio</small></a></li>
+          
             <li><a href="PerEmpresa.php"><span class="las la-home"></span><small>Mi Perfil</small></a></li>
             <li><a href="DatosEmpresa.php" ><span class="las la-user-alt"></span><small>Informacion de la Empresa</small></a></li>
             <li><a href="Catalogo.php"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>

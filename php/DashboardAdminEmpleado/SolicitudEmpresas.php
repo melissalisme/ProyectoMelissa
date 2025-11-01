@@ -39,11 +39,12 @@
 
         <div class="side-menu">
         <ul>
-           <li><a href="PerAdmin.php"><span class="las la-home"></span><small>Mi Perfil</small></a></li>
+            <li><a href="../Index.php"><span class="fa-solid fa-house"></span><small>Inicio</small></a></li>
+            <li><a href="PerAdmin.php"><span class="fa-solid fa-user"></span><small>Mi Perfil</small></a></li>
             <li><a href="DatosPersoAdmin.php" ><span class="las la-user-alt"></span><small>Informacion Personal</small></a></li>
             <li><a href="SolicitudEmpresas.php"class="active"><span class="las la-edit"></span><small>Solicitud Empresas</small></a></li>
             <li><a href="Empresas.php"><span class="las la-clipboard-list"></span><small>Empresas</small></a></li>
-            <li><a href="Empresas.php"><span class="las la-clipboard-list"></span><small>Empresas Banneadas</small></a></li>
+            <li><a href="EmpresasBanneadas.php"><span class="las la-clipboard-list"></span><small>Empresas Banneadas</small></a></li>
         </ul>
         </div>
     </div>

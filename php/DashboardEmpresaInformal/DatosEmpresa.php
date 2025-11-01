@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel con Sidebar</title>
   <link rel="stylesheet" href="../../css/DashboardEmpresa/DatoEmpresa.css">
+     <!---FONTAWESOME CARPETA--->
+    <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
+
   <!-- Line Awesome para iconos -->
   <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
 </head>
@@ -34,6 +37,7 @@
 
       <div class="side-menu">
         <ul>
+          <li><a href="../Index.php"><span class="fa-solid fa-house"></span><small>Inicio</small></a></li>
           <li><a href="PerEmpresa.php"><span class="las la-home"></span><small>Mi Perfil</small></a></li>
             <li><a href="DatosEmpresa.php" class="active"><span class="las la-user-alt"></span><small>Informacion de la Empresa</small></a></li>
             <li><a href="Catalogo.php"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>

@@ -36,12 +36,27 @@ $img_type     = $foto['type'];
 
 
 
-$check_sql = "SELECT * FROM empresa WHERE nombreUsuario='$nombreUsuario' AND nombreEmpresa='$nombreEmpresa'";
-$result = mysqli_query($conexion, $check_sql);
+$check_empresa_sql = "SELECT * FROM empresa WHERE nombreUsuario='$nombreUsuario' OR nombreEmpresa='$nombreEmpresa'";
+$result_empresa = mysqli_query($conexion, $check_empresa_sql);
 
-if(mysqli_num_rows($result) > 0){
-    echo "<script>alert('El nombre de usuario ya está en uso'); window.history.back();</script>";
-    exit;
+// VERIFICAMOS EL USUARIO EN LA TABLA USUARIOPLATAFORMA
+$check_usuario_sql = "SELECT * FROM usuarioplataforma WHERE nombreUsuario='$nombreUsuario'";
+$result_usuario = mysqli_query($conexion, $check_usuario_sql);
+
+if (mysqli_num_rows($result_empresa) > 0) {
+    // Usuario o empresa ya existen
+    echo '<script>
+    alert("El nombre de usuario o la empresa ya existen en la tabla empresa.");
+    window.location="../html/crearcuentavendedorinformal.html";
+    </script>';
+} elseif (mysqli_num_rows($result_usuario) > 0) {
+    // Usuario ya existe en la otra tabla
+    echo '<script>
+    alert("El nombre de usuario ya existe en la tabla de usuarios de plataforma.");
+    window.location="../html/crearcuentavendedorinformal.html";
+    </script>';
+} else {
+    
 }
 
 //! GUARDAR DATOS DE PROPIETARIO

@@ -98,10 +98,12 @@
       include('conexion.php');
       $idProducto= $_GET['id'];
       $idEmpresa = $_GET['empresa'];
-      $sqlEmpresa="SELECT nombreEmpresa FROM empresa WHERE idEmpresa=$idEmpresa";
+      $sqlEmpresa="SELECT *FROM empresa WHERE idEmpresa=$idEmpresa";
       $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
       while($row = mysqli_fetch_assoc($resultEmpresa)){
         $nombreEmpresa= $row['nombreEmpresa'];
+        $tipoEmpresa=$row['nombreEmpresa'];
+        echo"tipoEmpresa";
       }  
 
       $sqlProducto = "SELECT * FROM producto WHERE idProducto = $idProducto";
@@ -118,6 +120,7 @@
       ?>
 
     <?php 
+    
     echo '<h2>'.$nombreEmpresa.'</h2>'
     ?>
   </section>

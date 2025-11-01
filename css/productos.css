@@ -203,7 +203,7 @@ body {
   border-radius: 10px;
   
 }
-.categoria h2{
+.categoria a{
    font-size: 4rem;
 }
 /* ======= PRODUCTO ======= */

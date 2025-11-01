@@ -2,11 +2,71 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Mis Datos Personales</title>
-  <link rel="stylesheet" href="../../css/DashboardConsumidor/DatosPersonales1.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel con Sidebar</title>
+  <link rel="stylesheet" href="../../css/DashboardEmpresa/DatoEmpresa.css">
+
+
+  <!-- Line Awesome para iconos -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
+
+<!---->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
-<body class="registro-body">
-  <div class="registro-fondo">
+<body>
+<?php
+                    session_start();
+                    include('../conexion.php');
+                    
+                    $fotoPerfil=$_SESSION['fotoPerfil'];
+                    ?>
+  <!-- Sidebar -->
+  <input type="checkbox" id="menu-toggle">
+  <div class="sidebar">
+    <div class="side-header">
+      <h3 class="logo">V<span>LEB</span></h3>
+    </div>
+
+    <div class="side-content">
+      <div class="profile">
+        <img class="profile-img"  src="../images/<?php echo $fotoPerfil; ?>" alt="Perfil"> 
+        <h4>Eva Garcia</h4>
+        <a href="#">Editar Perfil</a>
+      </div>
+
+        <div class="side-menu">
+        <ul>
+          <li><a href="../Index.php"><span class="fa-solid fa-house"></span><small>Inicio</small></a></li>
+            <li><a href="PerAdmin.php"><span class="fa-solid fa-user"></span><small>Mi Perfil</small></a></li>
+            <li><a href="DatosPersoAdmin.php"class="active" ><span class="las la-user-alt"></span><small>Informacion Personal</small></a></li>
+            <li><a href="SolicitudEmpresas.php"><span class="las la-edit"></span><small>Solicitud Empresas</small></a></li>
+            <li><a href="Empresas.php"><span class="las la-clipboard-list"></span><small>Empresas</small></a></li>
+            <li><a href="EmpresasBanneadas.php"><span class="las la-clipboard-list"></span><small>Empresas Banneadas</small></a></li>
+        </ul>
+        </div>
+    </div>
+    </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="main-content">
+    <header>
+      <div class="header-content">
+        <label for="menu-toggle" class="menu-icon">
+          <span class="las la-bars"></span>
+        </label>
+        <div class="header-menu">
+          <div class="user">
+            <span class="las la-power-off"></span>
+            <span><a href="#">Salir</a></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+     <div class="registro-fondo">
     <div class="Logo-container">
       <a href="#" class="logo" aria-label="Ir al inicio">
         <img src="../../img/Logos/VLEB-FINALBLANCO.png" alt="VLEB">
@@ -17,7 +77,7 @@
           <h2 class="tituloDatosP">Mis Datos Personales</h2>
           <form action="ModificarUsuario.php" method="POST" class="formulario"> <!----mee falta poner el php-->
             <?php
-              session_start();
+          
               include("../conexion.php");
  
               $usuario=$_SESSION['usuario'];
@@ -60,5 +120,8 @@
         </div>
     </div>
   </div>
+    </main>
+    </div>
+
 </body>
 </html>

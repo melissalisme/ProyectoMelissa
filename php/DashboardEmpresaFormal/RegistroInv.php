@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel con Sidebar</title>
     <link rel="stylesheet" href="../../css/DashboardEmpresa/Menu2.css">
+    <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
+
 
     <!-- Line Awesome para iconos -->
     <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
@@ -35,6 +37,7 @@
 
         <div class="side-menu">
         <ul>
+            <li><a href="../Index.php"><span class="fa-solid fa-house"></span><small>Inicio</small></a></li>
             <li><a href="PerEmpresa.php"><span class="las la-home"></span><small>Mi Perfil</small></a></li>
             <li><a href="DatosEmpresa.php" ><span class="las la-user-alt"></span><small>Informacion de la Empresa</small></a></li>
             <li><a href="Catalogo.php"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>
@@ -121,6 +124,24 @@
                                 </td>
                             
                             </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <label>¿A qué categoria pertence su producto?</label>
+                                        <div class="productos-vende">
+                                            <label><input type="checkbox" name="categoria[]" value="Electrónica"> Electrónica</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Ropa y Accesorios"> Ropa y accesorios</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Hogar y Muebles"> Hogar y muebles</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Alimentos y Bebidas"> Alimentos y bebidas</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Salud y Belleza"> Salud y belleza</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Deportes y Aire Libre"> Deportes y aire libre</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Juguetes y Juegos"> Juguetes y juegos</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Libros y Material de oficina"> Libros y material de oficina</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Automotriz"> Automotriz</label>
+                                            <label><input type="checkbox" name="categoria[]" value="Viajes y Servicios"> Viajes y servicios</label>
+                                        </div>
+                                </td>
+                            
+                            </tr>
 
                             <tr>
                                 <td>
@@ -128,11 +149,7 @@
                                         <button type="submit">Registrar</button>
                                     </div>
                                 </td>
-                                <td>
-                                    <div>
-                                        <button type="reset">Limpiar</button>
-                                    </div>
-                                </td>
+                               
                             </tr>
                         </table>
                                 

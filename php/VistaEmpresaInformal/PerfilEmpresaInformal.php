@@ -76,6 +76,8 @@
 
                 echo'<h3 class="titulo">'.$nombreEmpresa.'</h3>';
                 echo'<p class="texto">'.$descripcionEmpresa.'</p>';    
+                echo '<p class="texto">Nuestro email es: '.$email.'</p><br>';
+echo '<p class="texto">Nuestro número de Teléfono es: '.$nroTelefono.'</p>'; 
                 ?>
                     
             </div>
@@ -100,7 +102,6 @@
             <!--PRODUCTO-->
 <?php
 
-$idEmpresa = 8;
 
 $sqlProducto = "SELECT * FROM producto WHERE idEmpresa = $idEmpresa";
 $resultadoProducto = mysqli_query($conexion, $sqlProducto);

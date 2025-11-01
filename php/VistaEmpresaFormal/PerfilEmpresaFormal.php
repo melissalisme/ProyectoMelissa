@@ -102,8 +102,6 @@
             <!--PRODUCTO-->
 <?php
 
-$idEmpresa = 8;
-
 $sqlProducto = "SELECT * FROM producto WHERE idEmpresa = $idEmpresa";
 $resultadoProducto = mysqli_query($conexion, $sqlProducto);
 

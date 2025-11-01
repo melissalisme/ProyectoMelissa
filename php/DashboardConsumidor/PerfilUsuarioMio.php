@@ -5,9 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de Usuario</title>
     <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
-    <link rel="stylesheet" href="../../css/DashboardConsumidor/PerfilUsuario.css">
-    <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
 
+
+    
+    <link rel="stylesheet" href="../../css/DashboardConsumidor/PerfilUsuario.css">
+
+
+
+    <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+    
+    <!---FONTAWESOME CARPETA--->
+    <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
 <!---->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
@@ -50,7 +61,7 @@
 
                             
                 echo "<h3 class='titulo'>".$nombreUsuario."</h3>";
-                echo "<p class='texto'>"."Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."."</p>";
+                echo "<p class='texto'>".""."</p>";
 
 
 
@@ -65,10 +76,8 @@
                                 <i class="fa-solid fa-user"></i>
                             Ayuda
                             </a>
-                             <?php
-                             echo'<a href="../Index.php" class="BtnAyuda">Inicio<i class=""></i>';
-                            ?>
-                            </a>
+                             
+                           
                     </div>
             </div>
             <!--  Formulario Cambiar Datos -->
