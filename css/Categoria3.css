@@ -352,6 +352,27 @@ body {
     color: #ffcd38;
     
 }
+
+.verificada, .pendiente {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.verificada {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.pendiente {
+  color: #856404;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+}
+
 .descripproduct{
     grid-row: 3/4;
     grid-column: 1/-1;

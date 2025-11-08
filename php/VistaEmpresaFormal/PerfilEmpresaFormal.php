@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
     
     
-    <link rel="stylesheet" href="../../css/VistaEmpresaFormal/PerfilEF2.css">
+    <link rel="stylesheet" href="../../css/VistaEmpresaFormal/PerfilEF3.css">
     
     
     <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
@@ -19,14 +19,7 @@
 </head>
 
 <body>
-    <section class="seccion-perfil-usuario">
-        <div class="perfil-usuario-header">
-            <div class="perfil-usuario-portada">
-                <div class="perfil-usuario-avatar">
-                    
-
-
-<?php
+    <?php
       include('../conexion.php');
       session_start();
       //RECUPERAMOS EL ID EMPRESA DE LA URL CON GET
@@ -51,10 +44,30 @@
         
             $tipoEmpresa= $rowEmpresa['tipoEmpresa']; // 'formal' o 'informal'
             $seprec= $rowEmpresa['seprec'];          // solo formal
-            $nit= $rowEmpresa['nit'];                // solo formal
+            $nit= $rowEmpresa['nit']; 
+            
+            $fotoNIT= $rowEmpresa['fotoNIT'];         // solo formal
+            $fotoSEPREC= $rowEmpresa['fotoSEPREC']; 
+            $fondo= $rowEmpresa['fondo'];                    
+            // solo formal
             
     }  
   ?>
+    <section class="seccion-perfil-usuario">
+        <div class="perfil-usuario-header">
+            <div class="perfil-usuario-portada"
+
+             style="background-image: url('../../img/<?php echo"$fondo"; ?>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;">
+
+
+                <div class="perfil-usuario-avatar">
+                    
+
+
+
 
                     <!--<img src="../img/perfiles/LOGO FINAL.jpg" alt="img-avatar">-->
                      <img src="../images/<?php echo $fotoPerfil; ?>" alt="img-avatar">
@@ -95,8 +108,34 @@
 
         
         
-  </section>
-      <section class="top-productos">
+    </section>
+
+
+
+
+    <div class="documentos">
+        <div class="grupo">
+            <h3>NIT</h3>
+            <div class="fotonit">
+                <img src="../documentos/<?php echo $fotoNIT; ?>" alt="img-avatar">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <h3>SEPREC</h3>
+            <div class="fotoseprec">
+                <img src="../documentos/<?php echo $fotoSEPREC; ?>" alt="img-avatar">
+            </div> 
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <section class="top-productos">
         <h2 class="heading-1">Mis Productos</h2>
         <div class="container-products">
             <!--PRODUCTO-->

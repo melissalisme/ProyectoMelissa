@@ -4,9 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detalle del Producto | VLEB</title>
-  <link rel="stylesheet" href="../css/productos.css">
+  <link rel="stylesheet" href="../css/productos2.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
+  
+  <!---LIBRERIA PARA PONER SCRIPTS DE ALERTAS--->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
   <!-- ======= MENÚ SUPERIOR ======= -->
@@ -39,8 +42,10 @@
         session_start();
 
 
+        $tipoEmpresa= $_GET['tipoempresa'];
+        
 
-
+        
         //!MOSTRAR FOTO DE PERFIL
         if(isset($_SESSION['estado']) AND $_SESSION['estado']=="pendiente"){
             echo"Inicie Sesión";
@@ -66,7 +71,7 @@
                         echo'<a href="DashboardAdminEmpleado/PerAdmin.php">';
                         echo'<img class="avatar" src="images/'.$fotousuario.'" alt="img-avatar">';
                         echo"</a>";
-                }else{
+                }elseif(isset($_SESSION['usuario'])){
                     echo'<a href="DashboardConsumidor/PerfilUsuarioMio.php">';
                         echo'<img class="avatar" src="images/'.$fotousuario.'" alt="img-avatar">';
                         echo"</a>";
@@ -82,10 +87,9 @@
             <nav class="navbar">
                 <ul>
                     <li class="pestaña"><a href="Index.php">INICIO</a></li>
-                    <li class="pestaña"><a href="#">AYUDA</a></li>
-                    <li class="pestaña"><a href="../html/Bienvenida.html">MAS SOBRE NOSOTROS</a></li>
+                    <li class="pestaña"><a href="Categorias.php">PRODUCTOS</a></li>
                     <li class="pestaña"><a href="#">EMPRESAS</a></li>
-                    <li class="pestaña"><a href="Categorias.php">CATEGORIAS</a></li>
+                    <li class="pestaña"><a href="../html/Bienvenida.html">MAS SOBRE NOSOTROS</a></li>
                     <li><a href="IniciarSesion.php" class="btn-Ingresar">Ingresar</a></li>
                 </ul>
             </nav>
@@ -95,15 +99,15 @@
   //?<!-- ======= CATEGORÍA ======= -->
   <section class="categoria">
     <?php
-      include('conexion.php');
+   
       $idProducto= $_GET['id'];
       $idEmpresa = $_GET['empresa'];
       $sqlEmpresa="SELECT *FROM empresa WHERE idEmpresa=$idEmpresa";
       $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
       while($row = mysqli_fetch_assoc($resultEmpresa)){
         $nombreEmpresa= $row['nombreEmpresa'];
-        $tipoEmpresa=$row['nombreEmpresa'];
-        echo"tipoEmpresa";
+        $tipoEmpresa=$row['tipoEmpresa'];
+        $numeroEmpresa=$row['nroTelefono'];
       }  
 
       $sqlProducto = "SELECT * FROM producto WHERE idProducto = $idProducto";
@@ -118,14 +122,23 @@
       
       }
       ?>
+    <!---//!ETIQUETA DE NOMBRE DE LA EMPRESA Y SI ES FORMAL O INFORMAL--->
+   <h2 class="nombre-empresa">
+    <?php echo $nombreEmpresa; ?>
+
 
     <?php 
-    
-    echo '<h2>'.$nombreEmpresa.'</h2>'
+    if($tipoEmpresa=="formal"){
+        echo '<span class="verificada">Empresa Formal</span>';
+    } else {
+        echo '<span class="pendiente">Empresa Informal</span>';
+    }
     ?>
+</h2>
+
   </section>
 
-  //?<!-- ======= DETALLE DEL PRODUCTO ======= -->
+   <!---//?-- ======= DETALLE DEL PRODUCTO ======= ------>
   <main class="producto-detalle container">
     <div class="imagen-producto">
       <img src="DashboardEmpresaFormal/imgproducto/<?php echo$foto ?>" alt="ABRIGO">
@@ -148,6 +161,21 @@
 
 
       <button class="btn-pedido">Realizar Pedido</button>
+      
+     <?php
+$numeroEmpresa = "591" . $numeroEmpresa; // Código de país + número
+$mensaje = "Hola, vi su producto en la plataforma. Me interesaría obtener más información sobre el producto: " . $nombreProducto;
+
+// Convertimos todo el mensaje a URL seguro
+$mensajeSeguro = urlencode($mensaje);
+
+// Generamos el enlace
+echo '<a href="https://wa.me/' . $numeroEmpresa . '?text=' . $mensajeSeguro . '" target="_blank" class="btn-whatsapp">
+        <i class="fa-brands fa-whatsapp"></i> Contactar
+      </a>';
+?>
+
+
     </div>
      
     
@@ -175,18 +203,17 @@
 
 
 
-      <?php
+      <?php 
+      
     if(isset($_SESSION['usuario'])){
-      if(isset($_SESSION['estado']) AND $_SESSION['estado']=="pendiente" ){
-            echo"Inicie Sesión";
+      if(isset($_SESSION['tipoEmpresa']) ){
+           
             $apMaterno="";
             $apPaterno="";
             $nombres="";
         }else{
           if(isset($_SESSION['nombres'])){
              $nombres= $_SESSION['nombres'];
-          }else{
-             $nombres= $_SESSION['nombre'];
           }
          
           $apMaterno= $_SESSION['apMaterno'];
@@ -203,7 +230,7 @@
     </div>
       
       <div class="in-box">
-        <div class="bx-img">
+        <div class="box-img">
          <img src="images/<?php echo $fotousuario; ?>" alt="img-avatar">
         </div>
         <div class="bxx-text">
@@ -291,7 +318,7 @@ while($usuario = mysqli_fetch_assoc($resultUsuario)) {
 
 
 
-$sqlResenas="SELECT*FROM resena WHERE idProducto='$idProducto';";
+$sqlResenas="SELECT*FROM resena WHERE idProducto='$idProducto' ORDER BY fechaResena DESC;";
 $resultResenas = mysqli_query($conexion, $sqlResenas);
 
 
@@ -300,18 +327,30 @@ $nombreCompleto =$nombreResena . " " . $apPaternoResena . " " . $apMaternoResena
 
 while($resena = mysqli_fetch_assoc($resultResenas)) {
   //RECUPERANDO DATOS
-   
+    $idUsuario=$resena['idUsuario'];
+
+
+    $sqlUsuarioResena="SELECT*FROM usuarioplataforma WHERE idUsuario='$idUsuario';";
+    $resultUsuarioResena = mysqli_query($conexion, $sqlUsuarioResena);
+    while($usuarioResena = mysqli_fetch_assoc($resultUsuarioResena)) {
+      $fotoUsuarioResena = $usuarioResena['fotoPerfil'];
+      $nombreResena=$usuarioResena['nombres'];
+      $apPaternoResena=$usuarioResena['apPaterno'];
+      $apMaternoResena=$usuarioResena['apMaterno'];
+    }
+    $nombreCompletoResena =$nombreResena . " " . $apPaternoResena . " " . $apMaternoResena;
+
     $texto = $resena['texto'];
     $calificacion = $resena['calificacion'];
     
     echo '<div class="box">';
     echo '<p>'.$texto.'</p>';
     echo '<div class="in-box">';
-    echo '<div class="bx-img">';
-    echo '<img src="images/'.$fotoUsuario.'" alt="img-avatar">';
+    echo '<div class="box-img">';
+    echo '<img src="images/'.$fotoUsuarioResena.'" alt="img-avatar">';
     echo '</div>';
     echo '<div class="bxx-text">';
-    echo '<h4>'.$nombreCompleto.'</h4>';
+    echo '<h4>'.$nombreCompletoResena.'</h4>';
     echo '<h5>Cliente</h5>';
     echo '<div class="ratings">';
     
@@ -355,5 +394,25 @@ while($resena = mysqli_fetch_assoc($resultResenas)) {
   <footer>
     <p>© 2025 VLEB | Todos los derechos reservados</p>
   </footer>
+
+
+
+<?php
+$entroProducto= $_GET['entroproducto'];
+
+if(isset($entroProducto) && $entroProducto === "entro") {
+if(isset($tipoEmpresa) && $tipoEmpresa === "informal") {
+    echo "<script>
+    Swal.fire({
+        icon: 'warning',
+        title: '¡Atención!',
+        html: '<p style=\"font-size: 18px;\">Algunas empresas no están verificadas. Por favor, tenga cuidado al realizar pedidos y verifique la información antes de comprar.</p>',
+        confirmButtonText: 'Entendido',
+        confirmButtonColor: '#F55452'
+    });
+    </script>";
+}}
+?>
+
 </body>
 </html>

@@ -27,7 +27,9 @@ body {
   color: var(--negro);
 }
 
+
 .container {
+  position: relative;
   display: flex;
   height: 100vh;
   backdrop-filter: blur(3px); 
@@ -206,3 +208,11 @@ body {
   transform: scale(1.05);
 }
 
+.volver{
+  top: 10px;
+  left: 10px;
+  position: absolute;
+  align-items: baseline;
+  color: #2B2B2B;
+  text-decoration: none;
+}

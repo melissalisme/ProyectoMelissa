@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <title>Iniciar Sesión</title>
-  <link rel="stylesheet" href="../css/IniciarSesion.css">
-
+  <link rel="stylesheet" href="../css/IniciarSesion3.css">
+  <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
   <!---LIBRERIA PARA PONER SCRIPTS DE ALERTAS--->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
@@ -68,7 +68,8 @@ Swal.fire({
 <?php }
 }
 ?>
-      <hr>
+<!---VOOLVER A LA PAGINA PRINCIPAL--->
+      <a href="Index.php" class="volver"><i class="fa-solid fa-chevron-left"></i></a>
 
 
       <form action="Login.php" method="POST">
@@ -92,7 +93,7 @@ Swal.fire({
 
   
     <div class="img-box">
-      <img src="../img/logoreal2.png" alt="Proyecto VLEP logo featuring stylized letters VLEP in blue and green with a welcoming and professional tone, set against a clean white background">
+      <img src="../img/logos/logoreal6.png" alt="MIPYME logo">
     </div>
 
   </div>

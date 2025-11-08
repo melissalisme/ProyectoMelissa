@@ -46,7 +46,7 @@ Swal.fire({
   <input type="checkbox" id="menu-toggle">
   <div class="sidebar">
     <div class="side-header">
-      <h3 class="logo">V<span>LEB</span></h3>
+        <h3 class="logo">MI<span>PYME</span></h3>
     </div>
 
     <div class="side-content">
@@ -61,9 +61,11 @@ Swal.fire({
             <li><a href="../Index.php"><span class="fa-solid fa-house"></span><small>Inicio</small></a></li>
             <li><a href="PerAdmin.php"class="active"><span class="fa-solid fa-user"></span><small>Mi Perfil</small></a></li>
             <li><a href="DatosPersoAdmin.php" ><span class="las la-user-alt"></span><small>Informacion Personal</small></a></li>
-            <li><a href="SolicitudEmpresas.php"><span class="las la-edit"></span><small>Solicitud Empresas</small></a></li>
-            <li><a href="Empresas.php"><span class="las la-clipboard-list"></span><small>Empresas</small></a></li>
-            <li><a href="EmpresasBanneadas.php"><span class="las la-clipboard-list"></span><small>Empresas Banneadas</small></a></li>
+            <li><a href="SolicitudEmpresas.php"><span class="fa-regular fa-address-card"></span><small>Solicitud Empresas</small></a></li>
+            <li><a href="Empresas.php"><span class="fa-solid fa-building-user"></span><small>Empresas</small></a></li>
+            <li><a href="EmpresasBanneadas.php"><span class="fa-solid fa-ban"></span><small>Empresas Banneadas</small></a></li>
+             <li><a href="InventarioEmpresa.php"><span class="fa-solid fa-boxes-stacked"></span><small>Empresas Inventario</small></a></li>
+             <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registro Inventario</small></a></li>
             
         </ul>
       </div>

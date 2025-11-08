@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VLEP</title>
     <!--CSSSS-->
-    <link rel="stylesheet" href="../css/Index2.css">
+    <link rel="stylesheet" href="../css/Index4.css">
 
   <!---LIBRERIA PARA PONER SCRIPTS DE ALERTAS--->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -82,7 +82,7 @@ Swal.fire({
 }?>
 
       <a href="#" class="logo">
-        <img src="../img/Logos/VLEB-FINALBLANCO.png" alt="VLEB">
+        <img src="../img/Logos/VLEB-FINALBLANCO.png" alt="MIPYME LOGO">
       </a>
 
       <div class="socials-1">
@@ -141,10 +141,9 @@ Swal.fire({
     <nav class="navbar">
       <ul>
         <li class="pestaña"><a href="Index.php">INICIO</a></li>
-        <li class="pestaña"><a href="#">AYUDA</a></li>
-        <li class="pestaña"><a href="../html/Bienvenida.html">MAS SOBRE NOSOTROS</a></li>
+        <li class="pestaña"><a href="Categorias.php">PRODUCTOS</a></li>
         <li class="pestaña"><a href="#">EMPRESAS</a></li>
-        <li class="pestaña"><a href="Categorias.php">CATEGORIAS</a></li>
+        <li class="pestaña"><a href="../html/Bienvenida.html">MÁS SOBRE NOSOTROS</a></li>
         <li><a href="IniciarSesion.php" class="btn-Ingresar">Ingresar</a></li>
       </ul>
     </nav>
@@ -153,17 +152,17 @@ Swal.fire({
     <div class="header-content container">
         
         <div class="header-txt">
-        <h1>VLEB
-        </h1>
+        <img class="iconoheader" src="../img/Logos/ISOTIPOFINAL.png" alt="">
+        
 
         <p class="vlebdescrip">
-        Descubre productos únicos y apoya a microempresas locales de La Paz.
+        Descubre productos únicos y apoya a micro, pequeñas y medianas empresas de Bolivia.
         </p>
         <a href="#" class="btn-1">Información</a>
     </div>
         
     <div class="headerimg">
-        <img class="logoheader" src="../img/Logos/VLEB-FINALBLANCO.png" alt="">
+        <img class="logoheader" src="../img/Logos/LOGOFINAL.jpg" alt="">
     </div>
 
     </div>
@@ -242,51 +241,10 @@ Swal.fire({
           <?php
 include("conexion.php");
 
-// Lista de palabras comunes que queremos ignorar
-$stopwords = ['de','la','el','los','las','y','en','a','un','una','del','al'];
 
-// AND u OR según quieras todas o alguna palabra
-$joiner = 'OR'; // si quieres que todas las palabras estén en el producto
-// $joiner = 'OR'; // si quieres que solo alguna palabra coincida
 
-if (isset($_GET['busqueda'])) {
-    $busqueda = trim($_GET['busqueda']);
-
-    if ($busqueda !== '') {
-        // Normalizar espacios múltiples
-        $busqueda = preg_replace('/\s+/', ' ', $busqueda);
-        // Separar por espacios
-        $terms = explode(' ', $busqueda);
-        // Convertir a minúsculas
-        $terms = array_map('mb_strtolower', $terms);
-        // Eliminar palabras vacías o stopwords
-        $terms = array_filter($terms, function($t) use ($stopwords) {
-            return $t !== '' && !in_array($t, $stopwords);
-        });
-
-        if (count($terms) > 0) {
-            $where_parts = [];
-            $params = [];
-            foreach ($terms as $t) {
-                $where_parts[] = "(LOWER(nombreProducto) LIKE? OR LOWER(descripcion) LIKE ?)";
-                $params[] = '%' . $t . '%';
-                $params[] = '%' . $t . '%';
-            }
-
-            $where_sql = implode(" $joiner ", $where_parts);
-            $sql = "SELECT * FROM producto WHERE $where_sql";
-
+            $sql = "SELECT * FROM producto" ;
             $stmt = $conexion->prepare($sql);
-            if ($stmt) {
-                if (count($params) > 0) {
-                    $types = str_repeat('s', count($params));
-                    $bind_names = [];
-                    $bind_names[] = & $types;
-                    for ($i = 0; $i < count($params); $i++) {
-                        $bind_names[] = & $params[$i];
-                    }
-                    call_user_func_array([$stmt, 'bind_param'], $bind_names);
-                }
 
                 $stmt->execute();
                 $resultado = $stmt->get_result();
@@ -295,13 +253,15 @@ if (isset($_GET['busqueda'])) {
                     while ($fila = $resultado->fetch_assoc()) {
                         $idproducto=$fila['idProducto'];
                         $idEmpresa=$fila['idEmpresa'];
-                        $sqlEmpresa="SELECT nombreEmpresa FROM empresa WHERE idEmpresa=$idEmpresa";
+                        $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa";
                         $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
                         while($row = mysqli_fetch_assoc($resultEmpresa)){
                             $nombreEmpresa= $row['nombreEmpresa'];
+                            $tipoEmpresa=$row['tipoEmpresa'];
                            
                         }
 
+                       
                         // Aquí va tu código para mostrar cada tarjeta
                         echo '<div class="card-product">';
                         echo '<div class="container-img">';
@@ -320,29 +280,32 @@ if (isset($_GET['busqueda'])) {
                         echo '<i class="fa-regular fa-star"></i>';
                         echo '</div>';
                         echo '<p class="descripproduct">' . htmlspecialchars($fila['descripcion'], ENT_QUOTES, 'UTF-8') . '</p>';
-                        echo '<h4>'.$nombreEmpresa.'</h4>';
+                       
                         echo '<h3>' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
-
+                        
+                        //MUSTRA EL NOMBRE DE LA EMPRESA
+                       
+                        echo$tipoEmpresa;
                         //MAS INFORMACIÓN
+                        //EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
+                       
+                        if($tipoEmpresa=="informal"){
+                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
+                        }else{
+                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
+                        }
+
                         echo '<a href="productos.php?id=' . $idproducto . '&empresa=' . $idEmpresa . '" class="btn-1">Más Información</a>';
 
                         echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
                         echo '</div></div></div>';
+
                     }
                 } else {
                     echo "<p>No se encontró ningún producto con '".htmlspecialchars($busqueda, ENT_QUOTES, 'UTF-8')."'.</p>";
                 }
 
                 $stmt->close();
-            } else {
-                echo "<p>Error al preparar la consulta: " . htmlspecialchars($conexion->error, ENT_QUOTES, 'UTF-8') . "</p>";
-            }
-        } else {
-            echo "<p>Palabras de búsqueda demasiado comunes.</p>";
-        }
-    }
-}
-
 $conexion->close();
 ?>
 

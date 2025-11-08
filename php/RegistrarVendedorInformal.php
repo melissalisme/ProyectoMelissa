@@ -134,6 +134,6 @@ $_SESSION['estado']=$estado;
 
 $_SESSION['tipoEmpresa']=$tipoEmpresa;
 
-echo "<script>alert('Registro exitoso'); window.location='PerfilVendedor.php';</script>";
-exit;
+header("Location:Index.php?registro=pendiente");
+        exit();
 ?>

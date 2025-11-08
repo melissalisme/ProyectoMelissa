@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel con Sidebar</title>
     <!-- MIS ESTILOS-->
-    <link rel="stylesheet" href="../../css/DashboardEmpresa/Per3.css">
+    <link rel="stylesheet" href="../../css/DashboardEmpresa/Per4.css">
     <!-- Line Awesome para iconos -->
     <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
 
@@ -25,6 +25,7 @@
     session_start();
     include('../conexion.php');
     $fotoPerfil=$_SESSION['fotoPerfil'];
+    
 ?>
 
   <!-- IniciarSesion.php -->
@@ -67,6 +68,7 @@ Swal.fire({
             <li><a href="Catalogo.php"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>
             <li><a href="InventarioEmpresa.php"><span class="las la-clipboard-list"></span><small>Inventario</small></a></li>
             <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registrar</small></a></li>
+            <li><a href="Documentos.php"><span class="las la-edit"></span><small>NIT- Matricula de Comercio</small></a></li>
           
         </ul>
       </div>
@@ -90,29 +92,7 @@ Swal.fire({
     </header>
 
     <main>
-     <section class="seccion-perfil-usuario">
-        <div class="perfil-usuario-header">
-            <div class="perfil-usuario-portada">
-                <div class="perfil-usuario-avatar">
-                    
-                    <!--<img src="../img/perfiles/LOGO FINAL.jpg" alt="img-avatar">-->
-                     <img src="../images/<?php echo $fotoPerfil; ?>" alt="img-avatar">
-                    <button type="button" class="boton-avatar">
-                        <i class="far fa-image"></i>
-                    </button>
-                </div>
-                <button type="button" class="boton-portada">
-                    <i class="far fa-image"></i> Cambiar fondo
-                </button>
-            </div>
-        </div>
-        
-
-        
-        <div class="perfil-usuario-body">
-            <div class="perfil-usuario-bio">
-                
-               <?php
+        <?php
                 $nombreusuario=  $_SESSION['usuario'];
                 $fotoPerfil=$_SESSION['fotoPerfil'];
                
@@ -133,6 +113,42 @@ Swal.fire({
                 $LinkFacebook=""; 
                 }
 
+                  if($_SESSION['fondo']=="") {
+                    $fondo="FONDO.png";
+                }else{
+                    $fondo=$_SESSION['fondo'];
+                }
+?>
+     <section class="seccion-perfil-usuario">
+        <div class="perfil-usuario-header">
+            <div class="perfil-usuario-portada"
+            
+             style="background-image: url('../../img/<?php echo"$fondo"; ?>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;">
+                <div class="perfil-usuario-avatar">
+                    
+                    <!--<img src="../img/perfiles/LOGO FINAL.jpg" alt="img-avatar">-->
+                     <img src="../images/<?php echo $fotoPerfil; ?>" alt="img-avatar">
+                    <button type="button" class="boton-avatar">
+                        <i class="far fa-image"></i>
+                    </button>
+                </div>
+                <button type="button" class="boton-portada">
+                    <i class="far fa-image"></i> Cambiar fondo
+                </button>
+            </div>
+        </div>
+        
+
+        
+        <div class="perfil-usuario-body">
+            <div class="perfil-usuario-bio">
+                
+               
+                
+   <?php
                 echo'<h3 class="titulo">'.$nombreusuario.'</h3>';
 
 
@@ -140,11 +156,11 @@ Swal.fire({
 ?>
 
                     <div class="botenes-bio">
-                        <a href="DatosPersoVendedor.php" class="BtnDatosPersonales">
+                        <a href="DatosEmpresa.php" class="BtnDatosPersonales">
                                 <i class="fa-solid fa-user"></i>
                             Información de mi Empresa
                         </a>
-                         <a href="Inventario.php" class="BtnAyuda">
+                         <a href="RegistroInv.php" class="BtnAyuda">
                                 <i class="fa-solid fa-user"></i>
                             Inventario
                         </a>
@@ -200,6 +216,28 @@ Swal.fire({
                                                     <i class="las la-calendar"></i>
                                                     <input type="file" name="foto" value="<?php echo$fotoPerfil?>">
                                                     <label for="foto">Foto de Perfil</label>
+                                                </div>
+                                            </td>
+                                              <td>
+                                                <div class="actions">
+                                                <button type="submit" name="accion" value="modificar">
+                                                    <span class="las la-edit"></span>
+                                                </button>
+                                                <button type="submit" name="accion" value="eliminar">
+                                                    <span class="las la-trash-alt"></span>
+                                                </button>
+                                            </div>                                              
+                                            </td>
+                                        </tr>
+                                    </form>
+                                     <!-- Foto de    Fondo de Perfil -->
+                                  <form action="ModificarPerfil/ModificarFondo.php" method="post" enctype="multipart/form-data" >
+                                        <tr>
+                                            <td>
+                                                <div class="input-contenedor2">
+                                                    <i class="las la-calendar"></i>
+                                                    <input type="file" name="fondo" value="<?php echo$fondo?>">
+                                                    <label for="foto">Foto de Fondo</label>
                                                 </div>
                                             </td>
                                               <td>

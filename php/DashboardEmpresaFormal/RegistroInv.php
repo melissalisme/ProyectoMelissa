@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel con Sidebar</title>
-    <link rel="stylesheet" href="../../css/DashboardEmpresa/Menu2.css">
+    <link rel="stylesheet" href="../../css/DashboardEmpresa/Registro.css">
     <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
 
 
@@ -43,6 +43,7 @@
             <li><a href="Catalogo.php"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>
             <li><a href="InventarioEmpresa.php"><span class="las la-clipboard-list"></span><small>Inventario</small></a></li>
             <li><a href="RegistroInv.php"class="active"><span class="las la-edit"></span><small>Registrar</small></a></li>
+            <li><a href="Documentos.php"><span class="las la-edit"></span><small>NIT- Matricula de Comercio</small></a></li>
         </ul>
         </div>
     </div>

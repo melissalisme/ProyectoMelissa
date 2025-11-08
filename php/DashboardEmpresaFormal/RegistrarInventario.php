@@ -57,7 +57,7 @@ if (strpos($img_type, "gif") !== false ||
                     mysqli_query($conexion, "INSERT INTO producto_categoria (idCategoria, idProducto) VALUES ($idCategoria, $idProducto)");
                 }
             } 
-            header("Location:PerEmpresa.php");
+            header("Location:RegistroInv.php");
             exit;
 
 

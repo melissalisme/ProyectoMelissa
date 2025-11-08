@@ -155,5 +155,4 @@ $_SESSION['direccion']=$direccion;
 
 header("Location:Index.php?registro=pendiente");
         exit();
-exit;
 ?>

@@ -55,5 +55,12 @@ if(isset($_POST['accion']) AND $_POST['accion']=='modificar') {
                 exit;
        
     }
+}elseif(isset($_POST['accion']) AND $_POST['accion']=='eliminar'){ 
+        $foto="perfildefault.png";
+        $sqlFoto = "UPDATE empresa SET fotoPerfil='$foto' WHERE idEmpresa='$idEmpresa'";
+        mysqli_query($conexion, $sqlFoto);
+        $_SESSION['fotoPerfil'] = $foto;
+                header("Location:../PerEmpresa.php");
+                exit;
 }
 ?>

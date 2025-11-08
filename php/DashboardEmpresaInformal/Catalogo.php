@@ -28,7 +28,7 @@
   <input type="checkbox" id="menu-toggle">
   <div class="sidebar">
     <div class="side-header">
-      <h3 class="logo">V<span>LEB</span></h3>
+      <h3 class="logo">MI<span>PYME</span></h3>
     </div>
 
     <div class="side-content">

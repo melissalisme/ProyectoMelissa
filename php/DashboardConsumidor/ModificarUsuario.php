@@ -16,12 +16,12 @@ if(isset($_POST['nombres'])) {
     $email = $_POST['email'];
     $password = $_POST['password'];
 
-
     $idUsuario= $_SESSION['idUsuario'];
 
 
     // Actualizamos los datos en la base de datos
     $sql = "UPDATE usuarioplataforma SET 
+                nombreUsuario='$usuario',
                 fechaNac='$fechaNac',
                 apPaterno='$apPaterno',
                 apMaterno='$apMaterno',
@@ -41,6 +41,7 @@ if(isset($_POST['nombres'])) {
         $_SESSION['telefono'] = $telefono;
         $_SESSION['email'] = $email;
         $_SESSION['password'] = $password;
+        $_SESSION['usuario']= $usuario;
 
     } else {
         echo "Error: " . mysqli_error($conexion);

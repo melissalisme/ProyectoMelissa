@@ -3,18 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Productos</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/Categoria3.css">
+    <link rel="stylesheet" href="../css/Categoria5.css">
     <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
 </head>
 <body>
+     <?php
+    if (isset($_GET['busqueda'])) {
+    $busqueda = $_GET['busqueda'];
+    }else{
+    $busqueda = "";
+    }
+    ?>
     <header class="header">
         <div class="menu">
             <div class="top-row">
                 <form class="search" role="search" aria-label="Buscar en VLEB" method="get"  action="Categorias.php">
-                    <input type="search" placeholder="Buscar productos…" name="busqueda" value="<?php echo $_REQUEST['nombre'] ?? ''; ?>">
+                    <input type="search" placeholder="Buscar productos…" name="busqueda" value="<?php echo $busqueda?>">
                     <input type="hidden" name="modulo" value="productos">
                     <button type="submit">Buscar</button>
                 </form> 
@@ -67,10 +74,9 @@
             <nav class="navbar">
                 <ul>
                     <li class="pestaña"><a href="Index.php">INICIO</a></li>
-                    <li class="pestaña"><a href="#">AYUDA</a></li>
-                    <li class="pestaña"><a href="../html/Bienvenida.html">MAS SOBRE NOSOTROS</a></li>
+                    <li class="pestaña"><a href="Categorias.php">PRODUCTOS</a></li>
                     <li class="pestaña"><a href="#">EMPRESAS</a></li>
-                    <li class="pestaña"><a href="Categorias.php">CATEGORIAS</a></li>
+                    <li class="pestaña"><a href="../html/Bienvenida.html">MÁS SOBRE NOSOTROS</a></li>
                     <li><a href="IniciarSesion.php" class="btn-Ingresar">Ingresar</a></li>
                 </ul>
             </nav>
@@ -134,7 +140,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
             }
 
             $where_sql = implode(" $joiner ", $where_parts);
-            $sql = "SELECT * FROM producto WHERE $where_sql";
+            $sql = "SELECT * FROM producto WHERE $where_sql  AND stock > 0 ORDER BY promedioResenas DESC, cantidadResenas DESC";
 
             $stmt = $conexion->prepare($sql);
             if ($stmt) {
@@ -180,7 +186,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
 
                                 //!ID CATEGORIA
                                 $idCategoria= $row['idCategoria'];
-                                echo$idCategoria;
+                                
                             }
                        
                             $sqlCategoriaNombre="SELECT* FROM categoria WHERE idCategoria='$idCategoria'";
@@ -195,8 +201,8 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                                 
                             }
                         }
-                        
-
+                        //!PROMEDIO RESEÑAS
+                        $promedioResenas=$fila['promedioResenas'];
                         
 
                         
@@ -211,30 +217,57 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         echo '<span><i class="fa-solid fa-code-compare"></i></span>';
                         echo '</div>';
                         echo '<div class="content-card-product">';
-                        echo '<div class="stars">';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-regular fa-star"></i>';
+                       echo '<div class="stars">';
+                                    $promedio = floatval($promedioResenas);
+                                    for ($i = 1; $i <= 5; $i++) {
+                                        if ($i <= floor($promedio)) {
+                                            // Estrella llena
+                                            echo '<i class="fa-solid fa-star"></i>';
+                                        } elseif ($i - 0.5 <= $promedio) {
+                                            // Media estrella
+                                            echo '<i class="fa-solid fa-star-half-stroke"></i>';
+                                        } else {
+                                            // Estrella vacía
+                                            echo '<i class="fa-regular fa-star"></i>';
+                                        }
+                                    }
+                                    
+                                    echo '<span class="rating-number"> ' . number_format($promedio, 1) . '</span>';
+
+
                         echo '</div>';
                         echo '<p class="descripproduct">' . htmlspecialchars($fila['descripcion'], ENT_QUOTES, 'UTF-8') . '</p>';
                        
-                        echo '<h3>' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
+                        echo '<h3 >' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
                         
                         //MUSTRA EL NOMBRE DE LA EMPRESA
                        
-                        echo$tipoEmpresa;
-                        //MAS INFORMACIÓN
-                        //EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
-                       
-                        if($tipoEmpresa=="informal"){
-                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
-                        }else{
-                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
-                        }
+                       echo '<div class="tipo-empresa">';
 
-                        echo '<a href="productos.php?id=' . $idproducto . '&empresa=' . $idEmpresa . '" class="btn-1">Más Información</a>';
+                        if($tipoEmpresa=="formal"){
+                            echo '<span class="verificada"> Formal</span>';
+                        } else {
+                            echo '<span class="pendiente">Informal</span>';
+                        }
+                    echo '</div>';
+  
+
+                    echo '<div class="nombre-empresa">';
+
+
+                        if($tipoEmpresa=="informal"){
+                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        } else {
+                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        }
+                    echo '</div>';  
+
+                        //!MAS INFORMACIÓN
+                        //!EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
+                       echo '<a href="productos.php?id=' . $idproducto . 
+                        '&empresa=' . $idEmpresa . 
+                        '&tipoempresa=' . $tipoEmpresa . 
+                        '&entroproducto=entro" class="btn-1">Más Información</a>';
 
                         echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
                         echo '</div></div></div>';
@@ -274,6 +307,10 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                             $precio=$fila['precio'];
                             $idEmpresa=$fila['idEmpresa']; 
 
+                              //!PROMEDIO RESEÑAS
+                            $promedioResenas=$fila['promedioResenas'];
+                            
+
                                     //CONSULTA EL NOMBRE DE LA EMPRESA
                                     $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa";
                                     $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
@@ -283,42 +320,71 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                                     }
 
 
-                                        echo '<div class="card-product">';
-                                        echo '<div class="container-img">';
-                                        echo '<img src="DashboardEmpresaFormal/imgproducto/' . htmlspecialchars($fotoProducto, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($nombreProducto, ENT_QUOTES, 'UTF-8') . '" class="catimagen">';
-                                        echo '<div class="button-group">';
-                                        echo '<span><i class="fa-regular fa-eye"></i></span>';
-                                        echo '<span><i class="fa-regular fa-heart"></i></span>';
-                                        echo '<span><i class="fa-solid fa-code-compare"></i></span>';
-                                        echo '</div>';
-                                        echo '<div class="content-card-product">';
-                                        echo '<div class="stars">';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-regular fa-star"></i>';
-                                        echo '</div>';
-                                        echo '<p class="descripproduct">' . htmlspecialchars($descripcion, ENT_QUOTES, 'UTF-8') . '</p>';
-                                    
-                                        echo '<h3>' . htmlspecialchars($nombreProducto, ENT_QUOTES, 'UTF-8') . '</h3>';
-                                        
-                                        //MUSTRA EL NOMBRE DE LA EMPRESA
-                                    
-                                        echo$tipoEmpresa;
-                                        //MAS INFORMACIÓN
-                                        //EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
-                                    
-                                        if($tipoEmpresa=="informal"){
-                                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
-                                        }else{
-                                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
+                                       
+                        // Aquí va tu código para mostrar cada tarjeta
+                        echo '<div class="card-product">';
+                        echo '<div class="container-img">';
+                        echo '<img src="DashboardEmpresaFormal/imgproducto/' . htmlspecialchars($fila['fotoProducto'], ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '" class="catimagen">';
+                        echo '<div class="button-group">';
+                        echo '<span><i class="fa-regular fa-eye"></i></span>';
+                        echo '<span><i class="fa-regular fa-heart"></i></span>';
+                        echo '<span><i class="fa-solid fa-code-compare"></i></span>';
+                        echo '</div>';
+                        echo '<div class="content-card-product">';
+                        echo '<div class="stars">';
+                                    $promedio = floatval($promedioResenas);
+                                    for ($i = 1; $i <= 5; $i++) {
+                                        if ($i <= floor($promedio)) {
+                                            // Estrella llena
+                                            echo '<i class="fa-solid fa-star"></i>';
+                                        } elseif ($i - 0.5 <= $promedio) {
+                                            // Media estrella
+                                            echo '<i class="fa-solid fa-star-half-stroke"></i>';
+                                        } else {
+                                            // Estrella vacía
+                                            echo '<i class="fa-regular fa-star"></i>';
                                         }
+                                    }
+                                    
+                                    echo '<span class="rating-number"> ' . number_format($promedio, 1) . '</span>';
 
-                                        echo '<a href="productos.php?id=' . $idproducto . '&empresa=' . $idEmpresa . '" class="btn-1">Más Información</a>';
 
-                                        echo '<p class="price">' . number_format($precio, 2) . ' Bs.</p>';
-                                        echo '</div></div></div>';  
+                        echo '</div>';
+                        echo '<p class="descripproduct">' . htmlspecialchars($fila['descripcion'], ENT_QUOTES, 'UTF-8') . '</p>';
+                       
+                        echo '<h3class="nombreEmpresa">' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
+                     
+                        //MUSTRA EL NOMBRE DE LA EMPRESA
+                       
+                       echo '<div class="tipo-empresa">';
+
+                        if($tipoEmpresa=="formal"){
+                            echo '<span class="verificada"> Formal</span>';
+                        } else {
+                            echo '<span class="pendiente">Informal</span>';
+                        }
+                    echo '</div>';
+
+
+                    echo '<div class="nombre-empresa">';
+
+
+                        if($tipoEmpresa=="informal"){
+                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        } else {
+                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        }
+                    echo '</div>';  
+
+                        //!MAS INFORMACIÓN
+                        //!EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
+                          echo '<a href="productos.php?id=' . $idproducto . 
+                        '&empresa=' . $idEmpresa . 
+                        '&tipoempresa=' . $tipoEmpresa . 
+                        '&entroproducto=entro" class="btn-1">Más Información</a>';
+                      
+                        echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
+                        echo '</div></div></div>';
                         }
                     } else {
                         echo "<p>No hay productos en esta categoría.</p>";
@@ -346,6 +412,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                 $descripcion=$rowProductoDatos['descripcion'];
                 $precio=$rowProductoDatos['precio'];
                 $idEmpresa=$rowProductoDatos['idEmpresa']; 
+                $promedioResenas=$rowProductoDatos['promedioResenas'];
 
 
                         //CONSULTA EL NOMBRE DE LA EMPRESA
@@ -366,12 +433,24 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         echo '<span><i class="fa-solid fa-code-compare"></i></span>';
                         echo '</div>';
                         echo '<div class="content-card-product">';
-                        echo '<div class="stars">';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-solid fa-star"></i>';
-                        echo '<i class="fa-regular fa-star"></i>';
+                       echo '<div class="stars">';
+                                    $promedio = floatval($promedioResenas);
+                                    for ($i = 1; $i <= 5; $i++) {
+                                        if ($i <= floor($promedio)) {
+                                            // Estrella llena
+                                            echo '<i class="fa-solid fa-star"></i>';
+                                        } elseif ($i - 0.5 <= $promedio) {
+                                            // Media estrella
+                                            echo '<i class="fa-solid fa-star-half-stroke"></i>';
+                                        } else {
+                                            // Estrella vacía
+                                            echo '<i class="fa-regular fa-star"></i>';
+                                        }
+                                    }
+                                    
+                                    echo '<span class="rating-number"> ' . number_format($promedio, 1) . '</span>';
+
+
                         echo '</div>';
                         echo '<p class="descripproduct">' . htmlspecialchars($descripcion, ENT_QUOTES, 'UTF-8') . '</p>';
                        
@@ -379,17 +458,30 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         
                         //MUSTRA EL NOMBRE DE LA EMPRESA
                        
-                        echo$tipoEmpresa;
-                        //MAS INFORMACIÓN
-                        //EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
-                       
-                        if($tipoEmpresa=="informal"){
-                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
-                        }else{
-                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
-                        }
+                        echo '<div class="tipo-empresa">';
 
-                        echo '<a href="productos.php?id=' . $idproducto . '&empresa=' . $idEmpresa . '" class="btn-1">Más Información</a>';
+                        if($tipoEmpresa=="formal"){
+                            echo '<span class="verificada"> Formal</span>';
+                        } else {
+                            echo '<span class="pendiente">Informal</span>';
+                        }
+                    echo '</div>';
+
+
+                    echo '<div class="nombre-empresa">';
+
+
+                        if($tipoEmpresa=="informal"){
+                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        } else {
+                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        }
+                    echo '</div>'; 
+
+                         echo '<a href="productos.php?id=' . $idproducto . 
+                        '&empresa=' . $idEmpresa . 
+                        '&tipoempresa=' . $tipoEmpresa . 
+                        '&entroproducto=entro" class="btn-1">Más Información</a>';
 
                         echo '<p class="price">' . number_format($precio, 2) . ' Bs.</p>';
                         echo '</div></div></div>';       
@@ -415,6 +507,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                             $descripcion=$fila['descripcion'];
                             $precio=$fila['precio'];
                             $idEmpresa=$fila['idEmpresa']; 
+                            $promedioResenas=$fila['promedioResenas'];
 
                                     //CONSULTA EL NOMBRE DE LA EMPRESA
                                     $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa";
@@ -435,29 +528,54 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                                         echo '</div>';
                                         echo '<div class="content-card-product">';
                                         echo '<div class="stars">';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-solid fa-star"></i>';
-                                        echo '<i class="fa-regular fa-star"></i>';
-                                        echo '</div>';
+                                    $promedio = floatval($promedioResenas);
+                                    for ($i = 1; $i <= 5; $i++) {
+                                        if ($i <= floor($promedio)) {
+                                            // Estrella llena
+                                            echo '<i class="fa-solid fa-star"></i>';
+                                        } elseif ($i - 0.5 <= $promedio) {
+                                            // Media estrella
+                                            echo '<i class="fa-solid fa-star-half-stroke"></i>';
+                                        } else {
+                                            // Estrella vacía
+                                            echo '<i class="fa-regular fa-star"></i>';
+                                        }
+                                    }
+                                    
+                                    echo '<span class="rating-number"> ' . number_format($promedio, 1) . '</span>';
+
+
+                        echo '</div>';
                                         echo '<p class="descripproduct">' . htmlspecialchars($descripcion, ENT_QUOTES, 'UTF-8') . '</p>';
                                     
                                         echo '<h3>' . htmlspecialchars($nombreProducto, ENT_QUOTES, 'UTF-8') . '</h3>';
                                         
                                         //MUSTRA EL NOMBRE DE LA EMPRESA
                                     
-                                        echo$tipoEmpresa;
-                                        //MAS INFORMACIÓN
-                                        //EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
-                                    
-                                        if($tipoEmpresa=="informal"){
-                                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
-                                        }else{
-                                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" >'.$nombreEmpresa.'.</a>';
-                                        }
+                                       echo '<div class="tipo-empresa">';
 
-                                        echo '<a href="productos.php?id=' . $idproducto . '&empresa=' . $idEmpresa . '" class="btn-1">Más Información</a>';
+                        if($tipoEmpresa=="formal"){
+                            echo '<span class="verificada"> Formal</span>';
+                        } else {
+                            echo '<span class="pendiente">Informal</span>';
+                        }
+                    echo '</div>';
+
+
+                    echo '<div class="nombre-empresa">';
+
+
+                        if($tipoEmpresa=="informal"){
+                            echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        } else {
+                            echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        }
+                    echo '</div>'; 
+
+                                         echo '<a href="productos.php?id=' . $idproducto . 
+                        '&empresa=' . $idEmpresa . 
+                        '&tipoempresa=' . $tipoEmpresa . 
+                        '&entroproducto=entro" class="btn-1">Más Información</a>';
 
                                         echo '<p class="price">' . number_format($precio, 2) . ' Bs.</p>';
                                         echo '</div></div></div>';  

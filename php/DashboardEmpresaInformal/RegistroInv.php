@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel con Sidebar</title>
-    <link rel="stylesheet" href="../../css/DashboardEmpresa/ResgistroInv2.css">
+    <link rel="stylesheet" href="../../css/DashboardEmpresa/RegistroInv3.css">
 
     <!-- Line Awesome para iconos -->
     <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
@@ -24,7 +24,7 @@
     <input type="checkbox" id="menu-toggle">
     <div class="sidebar">
     <div class="side-header">
-        <h3 class="logo">V<span>LEB</span></h3>
+        <h3 class="logo">MI<span>PYME</span></h3>
     </div>
 
     <div class="side-content">

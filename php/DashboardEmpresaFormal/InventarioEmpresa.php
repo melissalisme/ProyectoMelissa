@@ -15,14 +15,11 @@
 </head>
 <body>
 <?php
-                    session_start();
-                    include('../conexion.php');
+  session_start();
+  include('../conexion.php');
 
-
-                   
-                    
-                    $fotoPerfil=$_SESSION['fotoPerfil'];
-                    ?>
+  $fotoPerfil=$_SESSION['fotoPerfil'];
+  ?>
   <!-- Sidebar -->
   <input type="checkbox" id="menu-toggle">
   <div class="sidebar">
@@ -47,6 +44,7 @@
             <li><a href="Catalogo.php"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>
             <li><a href="InventarioEmpresa.php" class="active"><span class="las la-clipboard-list"></span><small>Inventario</small></a></li>
             <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registrar</small></a></li>
+             <li><a href="Documentos.php"><span class="las la-edit"></span><small>NIT- Matricula de Comercio</small></a></li>
            
         </ul>
         </div>
@@ -79,11 +77,12 @@
             <section class="table__header">
                  <h2>Inventario</h2>
                 <div class="input-group">
-                    <input type="search" name="busqueda" placeholder="Buscar...">
+                    <input type="search" name="busqueda" placeholder="Buscar por código...">
                     <img src="../img/search.png" alt="">
                     <button type="submit" name="enviar">Buscar</button>
                 </div>
             </section>
+          </form>
      <?php
      $idEmpresa=$_SESSION['idEmpresa'];
           $where ="";
@@ -99,41 +98,137 @@
          $resultado = mysqli_query($conexion,$sql);
          
          if($resultado -> num_rows>0){
+
+          
             foreach ($resultado as $registro){
-                echo"<div  class=''>";
-                echo'<table class="content-table">';
-                    echo'<tbody>';
-                        echo'<tr>';
-                            echo'<th>Código del Producto</th>';
-                            echo "<td>".$registro['idProducto']."</td>";
-                        echo"</tr>";
-                        echo"<tr>";
-                            echo'<th>Nombre del Producto</th>';
-                            echo "<td>".$registro['nombreProducto']."</td>";
-                        echo'</tr>';   
-                        echo'<tr>';
-                            echo'<th>Descripcion del Producto</th>';
-                             echo "<td>".$registro['descripcion']."</td>";
-                        echo'</tr>';
-                        echo'<tr>';
-                            echo'<th>Cantidad del Producto</th>';
-                            echo "<td>".$registro['stock']."</td>";
-                        echo'</tr>';
-            
-                        echo'<tr>';
-                            echo'<th>Precio Producto</th>';
-                            echo "<td>".$registro['precio']."</td>";
-                        echo'</tr>';
-                        echo'<tr>';
-                            echo'<th>Foto Producto</th>';
-                            echo "<td>".$registro['fotoProducto']."</td>";
-                        echo'</tr>';
-                    echo'</tbody>';
-                echo'</table>';
-                echo"<hr>";
-                echo"<br>";
-            echo"</div>";
-            
+              ?>
+              <?php 
+                $idProducto=$registro['idProducto']; 
+                $nombreProducto=$registro['nombreProducto'];
+                $descripcion=$registro['descripcion'];
+              ?>
+              <?php 
+                      $idProducto=$registro['idProducto'];
+                      $nombreProducto=$registro['nombreProducto'];
+                      $descripcion=$registro['descripcion'];
+                      $stock=$registro['stock'];
+                      $precio=$registro['precio'];
+                      
+
+                       
+                      ?>
+                <div  class=''>
+                <table class="content-table">
+                  <tbody>
+                    <tr>
+                      <th>Código del Producto</th>
+                      <td>
+                        <?php echo $idProducto; ?>
+                      </td>
+                      
+                      
+                    </tr>
+
+                    <form action="ModificarInventario/CambiarNombreProducto.php" method="post">
+                      <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->
+                            <input type="hidden" name="idProducto" value="<?php echo $idProducto; ?>">
+                    <tr>
+                      <th>Nombre del Producto</th>
+                      <td>
+                        <input type="text" name="nombreProducto" value="<?php echo $nombreProducto; ?>">
+                      </td>
+                      <td>
+                        <div class="actions">
+                            <button type="submit" name="accion" value="modificar">
+                                <span class="las la-edit"></span>
+                            </button>
+                        </div>   
+                      </td>
+                    </tr> 
+                    </form>
+
+                    <form action="ModificarInventario/CambiarDescripcion.php" method="post" enctype="multipart/form-data">
+                      <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->
+                    <input type="hidden" name="idProducto" value="<?php echo $idProducto; ?>">
+                    <tr>
+                      <th>Descripcion del Producto</th>
+                       
+                      <td>
+                        <input type="text" name="descripcion" value="<?php echo $descripcion; ?>">
+                      </td>
+                      
+                      <td>
+                        <div class="actions">
+                            <button type="submit" name="accion" value="modificar">
+                                <span class="las la-edit"></span>
+                            </button>
+                            
+                        </div>   
+                      </td>
+                    </tr>
+                    </form>
+
+                    <form action="ModificarInventario/CambiarStock.php" method="post" enctype="multipart/form-data">
+                      <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->
+                            <input type="hidden" name="idProducto" value="<?php echo $idProducto; ?>">
+                    <tr>
+                      <th>Cantidad del Producto</th>
+                       <td>
+                        <input type="number" name="stock" value="<?php echo $stock; ?>">
+                      </td>
+                      <td>
+                        <div class="actions">
+                          <button type="submit" name="accion" value="modificar">
+                            <span class="las la-edit"></span>
+                          </button>
+                        </div>   
+                      </td>
+                    </tr>
+                    </form>
+
+                    <form action="ModificarInventario/CambiarPrecio.php" method="post" enctype="multipart/form-data">
+                      <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->
+                            <input type="hidden" name="idProducto" value="<?php echo $idProducto; ?>">
+                    <tr>
+                          <th>Precio Producto</th>
+                          <td>
+                            <input type="number" name="precio" value="<?php echo $precio; ?>">
+                          </td>
+                          <td>
+                          <div class="actions">
+                              <button type="submit" name="accion" value="modificar">
+                                  <span class="las la-edit"></span>
+                              </button>
+                              
+                          </div>   
+                        </td>
+                    </tr>
+                    </form>
+
+                    <form action="ModificarInventario/CambiarFotoProducto.php" method="post" enctype="multipart/form-data">
+                      <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->
+                            <input type="hidden" name="idProducto" value="<?php echo $idProducto; ?>">
+                    <tr>
+                          <th>Foto Producto</th>
+                          <td>
+                            <input type="file" name="fotoProducto" >
+                          </td>
+                          <td>
+                          <div class="actions">
+                              <button type="submit" name="accion" value="modificar">
+                                  <span class="las la-edit"></span>
+                              </button>
+                          </div>   
+                        </td>
+                    </tr>
+                    </form>
+
+                    </tbody>
+                </table>
+                <hr>
+                <br>
+            </div>
+              <?php
             }
          } else{
             
@@ -154,7 +249,7 @@
         <section class="table__body">
          
         </section>
-        </form>
+        
 
 
         <!--MOSTRAR Inventario formulario-->
@@ -179,20 +274,51 @@
                     $resultado=mysqli_query($conexion,$sql);
                     while($fila=mysqli_fetch_array($resultado))
                     {
+                    $idProducto=$fila['idProducto']; 
+                    
                 ?>
                     <tr>
-                        <td><?php echo $fila['idProducto']; ?></td>
+
+                        <td><?php 
+                       
+                        echo $fila['idProducto']; 
+                        ?></td>
                         <td><?php echo $fila['nombreProducto']; ?></td>
                         <td><?php echo $fila['descripcion']; ?></td>
                         <td><?php echo $fila['stock']; ?></td>
                         <td><?php echo $fila['precio']; ?></td>
                         <td><?php echo $fila['fotoProducto']; ?></td>
                         <td>
-                        <div class="actions">
+                          <form action="ModificarInventario/ActualizarInventario.php" method="post">
+                              <!-- LOS INPUTS GUARDAN LOS DATOS -->
+                               <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->
+                            <input type="hidden" name="idProducto" value="<?php echo $idProducto; ?>">
+                            <input type="hidden" name="idEmpresa" value="<?php echo $idEmpresa; ?>">
+                            
+                            <div class="actions">
+                              
 
-                                <a href="modificarInventario.php?id=<?php echo $fila['idProducto']; ?>"><span class="las la-edit"></span></a>
-                                <a href="../../../paginaphp/eliminarInventarioAdmin.php?clave=<?php echo $fila['idProducto']; ?>" onclick="return confirmarBorrar()";><span class="las la-trash-alt"></span></a>
+                              <button type="submit" name="accion" value="eliminar">
+                                <span ><i class="las la-trash-alt"></i></span>
+                              </button>
                             </div>
+                          </form>
+                           <form action="InventarioEmpresa.php" method="get">
+                              <!-- LOS INPUTS GUARDAN LOS DATOS -->
+                               <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->
+
+
+                            <input type="hidden" name="busqueda" value="<?php echo $idProducto; ?>">
+                            <input type="hidden" name="enviar" value="1">
+                            
+                            <div class="actions">
+                              <button type="submit" name="accion" value="modificar">
+                                <span ><i class="las la-edit"></i></span>
+                              </button>
+                            
+                            
+                            </div>
+                          </form>
                         </td>
                     </tr>
                      <?php 
@@ -201,7 +327,7 @@
                 </tbody> 
             </table>
             <div class="add">
-                <button type="submit"><a href="formInventario.html">Agregar</a></button>
+                <button type="submit"><a href="RegistroInv.php">Agregar</a></button>
             </div>
         </section>
     </main>

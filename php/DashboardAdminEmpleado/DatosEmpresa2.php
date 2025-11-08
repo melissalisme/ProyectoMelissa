@@ -26,7 +26,7 @@
   <input type="checkbox" id="menu-toggle">
   <div class="sidebar">
     <div class="side-header">
-      <h3 class="logo">V<span>LEB</span></h3>
+      <h3 class="logo">MI<span>PYME</span></h3>
     </div>
 
     <div class="side-content">
@@ -44,6 +44,8 @@
             <li><a href="SolicitudEmpresas.php"><span class="las la-edit"></span><small>Solicitud Empresas</small></a></li>
             <li><a href="Empresas.php"class="active"><span class="las la-clipboard-list"></span><small>Empresas</small></a></li>
             <li><a href="EmpresasBanneadas.php"><span class="las la-clipboard-list"></span><small>Empresas Banneadas</small></a></li>
+             <li><a href="InventarioEmpresa.php"><span class="las la-clipboard-list"></span><small>Empresas Inventario</small></a></li>
+             <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registro Inventario</small></a></li>
         </ul>
         </div>
     </div>

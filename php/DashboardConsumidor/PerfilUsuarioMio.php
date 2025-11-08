@@ -8,7 +8,7 @@
 
 
     
-    <link rel="stylesheet" href="../../css/DashboardConsumidor/PerfilUsuario.css">
+    <link rel="stylesheet" href="../../css/DashboardConsumidor/PerfilUsuario2.css">
 
 
 
@@ -24,19 +24,40 @@
 </head>
 
 <body>
-    <section class="seccion-perfil-usuario">
-        <div class="perfil-usuario-header">
-            <div class="perfil-usuario-portada">
-                <div class="perfil-usuario-avatar">
-                    <?php
+     <?php
                 session_start();
                 include('../conexion.php');
-                $fotoPerfil=$_SESSION['fotoPerfil'];
+              
+                if($_SESSION['fotoPerfil']=="") {
+                    $fotoPerfil="perfildefault.png";
+                }else{
+                     $fotoPerfil=$_SESSION['fotoPerfil'];
+                }
 
                 $LinkTikTok=$_SESSION['LinkTikTok'];
                 $LinkInstagram=$_SESSION['LinkInstagram'];
                 $LinkFacebook=$_SESSION['LinkFacebook']; 
+
+
+
+                if($_SESSION['fondo']=="") {
+                    $fondo="FONDO.png";
+                }else{
+                    $fondo=$_SESSION['fondo'];
+                }
+
                 ?>
+    <section class="seccion-perfil-usuario">
+        <div class="perfil-usuario-header">
+            <div class="perfil-usuario-portada"   
+            style="background-image: url('../../img/<?php echo"$fondo"; ?>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;">
+
+
+                <div class="perfil-usuario-avatar">
+                   
                   <img src="../images/<?php echo $fotoPerfil; ?>" alt="img-avatar">
                     <button type="button" class="boton-avatar">
                     <i class="far fa-image"></i>
@@ -54,8 +75,8 @@
             <div class="perfil-usuario-bio">
                 <?php
                  $nombreUsuario=$_SESSION['usuario'];
-                $fotoPerfil=$_SESSION['fotoPerfil'];
-
+               
+            
 
                 
 
@@ -72,11 +93,10 @@
                                 <i class="fa-solid fa-user"></i>
                             Datos Personales
                             </a>
-                            <a href="DatosPersoConsumidor.php" class="BtnAyuda">
-                                <i class="fa-solid fa-user"></i>
-                            Ayuda
+
+                            <a href="../Index.php" class="BtnAyuda">
+                                <span class="fa-solid fa-house"></span> Inicio
                             </a>
-                             
                            
                     </div>
             </div>
@@ -103,6 +123,28 @@
                                                     <i class="las la-calendar"></i>
                                                     <input type="file" name="foto" value="<?php echo$fotoPerfil?>">
                                                     <label for="foto">Foto de Perfil</label>
+                                                </div>
+                                            </td>
+                                              <td>
+                                                <div class="actions">
+                                                <button type="submit" name="accion" value="modificar">
+                                                    <span class="las la-edit"></span>
+                                                </button>
+                                                <button type="submit" name="accion" value="eliminar">
+                                                    <span class="las la-trash-alt"></span>
+                                                </button>
+                                            </div>                                              
+                                            </td>
+                                        </tr>
+                                    </form>
+                                    <!-- Foto de    Fondo de Perfil -->
+                                  <form action="ModificarPerfil/ModificarFondo.php" method="post" enctype="multipart/form-data" >
+                                        <tr>
+                                            <td>
+                                                <div class="input-contenedor2">
+                                                    <i class="las la-calendar"></i>
+                                                    <input type="file" name="fondo" value="<?php echo$fondo?>">
+                                                    <label for="foto">Foto de Fondo</label>
                                                 </div>
                                             </td>
                                               <td>

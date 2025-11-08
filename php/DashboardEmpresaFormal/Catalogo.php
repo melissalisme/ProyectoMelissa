@@ -42,6 +42,7 @@
             <li><a href="Catalogo.php"class="active"><span class="las la-shopping-cart"></span><small>Catalogo</small></a></li>
             <li><a href="InventarioEmpresa.php"><span class="las la-clipboard-list"></span><small>Inventario</small></a></li>
             <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registrar</small></a></li>
+             <li><a href="Documentos.php"><span class="las la-edit"></span><small>NIT- Matricula de Comercio</small></a></li>
             
         </ul>
       </div>

@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --rojo-ladrillo: #D44D40;
+  --rosa-claro: #F9D8D6;
+  --coral: #ECAFA6;
+  --verde-hoja: #B2BEAB;
+  --verde-musgo: #737A57;
+  --terracota: #D6714E;
+  --verde: #A6A98D;
+  --arena: #F2E1CD;
+  --blanco: #FFFFFF;
+  --gris: #F8F8F8;
+  --negro: #2B2B2B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background: url("FONDO.png") no-repeat center center fixed;
+  background-size: cover;
+  color: var(--negro);
+}
+
+
+.container {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  backdrop-filter: blur(3px); 
+}
+
+.form-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px;
+  background: rgba(255, 255, 255, 0.92); 
+  box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+  border-radius: 0 20px 20px 0;
+}
+
+.form-box h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: var(--rojo-ladrillo);
+  font-weight: 700;
+}
+
+.form-box label {
+  margin-top: 15px;
+  font-weight: 600;
+  color: var(--verde-musgo);
+}
+
+.form-box input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid var(--verde-hoja);
+  border-radius: 8px;
+  background: var(--gris);
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.form-box input:focus {
+  border-color: var(--terracota);
+  outline: none;
+  background: var(--blanco);
+}
+
+.form-box button {
+  margin-top: 25px;
+  padding: 12px;
+  background: var(--rojo-ladrillo);
+  color: var(--blanco);
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.form-box button:hover {
+  background: var(--terracota);
+}
+
+.google-login {
+  margin-top: 20px;
+}
+
+.google-login a {
+  text-decoration: none;
+  background: var(--coral);
+  color: var(--negro);
+  padding: 12px;
+  display: inline-block;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.google-login a:hover {
+  background: var(--rosa-claro);
+}
+
+.form-box p {
+  margin-top: 25px;
+  font-size: 0.95rem;
+  color: var(--negro);
+}
+
+.form-box p a {
+  color: var(--rojo-ladrillo);
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.form-box p a:hover {
+  color: var(--terracota);
+}
+
+.img-box {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20px 0 0 20px;
+}
+
+.img-box img {
+  width: 70%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+/* ===== Estilos para NOTAAAA===*/
+.nota-body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: url("FONDO.png") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nota-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.nota-box {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.nota-box h2 {
+  color: var(--rojo-ladrillo);
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.nota-box p {
+  color: var(--negro);
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.btn-opcion {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--blanco);
+  background: var(--rojo-ladrillo);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-opcion:hover {
+  background: var(--terracota);
+  transform: scale(1.05);
+}
+
+.volver {
+  top: 15px;
+  left: 15px;
+  position: absolute;
+  color: #2B2B2B;
+  text-decoration: none;
+  font-size: 1.5rem; 
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.volver:hover {
+  transform: scale(1.1);
+}

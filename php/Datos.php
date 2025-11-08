@@ -27,7 +27,11 @@ echo $telefono."<br>";
 echo $fechaNac."<br>"."<br>"."<br>";
 
 
-echo $idPropietario
+echo $idPropietario;
+
+ $fotoNIT=$_SESSION['fotoNIT'];
+ echo"ESTAAAAAQA";
+ echo $fotoNIT;
 
        
 ?>
