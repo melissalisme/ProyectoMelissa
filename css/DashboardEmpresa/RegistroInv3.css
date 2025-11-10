@@ -190,7 +190,7 @@ box-sizing: border-box;
   flex-direction: column;
 }
 .formulario{
-  margin-top:10px;
+  margin-top:0px;
   background-color: white;
   display: flex;             /* Flexbox para centrar */
   justify-content: center;   /* Centra horizontal */

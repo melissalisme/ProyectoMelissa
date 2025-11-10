@@ -401,48 +401,66 @@ p {
 -------------------PRODUCTOS------------------------------
 ------------------------------------------------
 */
+/* Productos a la derecha */
+
+
+
+
 .heading-1{
-  padding: 20px;
-  text-align: center;
-  font-weight: 500;
-  font-size: 3rem;
+    text-align: center;
+    font-weight: 500;
+    font-size: 3rem;
 }
-
 .top-productos{
-  padding: 40px;
-  background-color: #efefef;
-  display: flex;
-  flex-direction:column;
-  gap: 2rem;
-  margin-bottom: 3rem ;
+    display: flex;
+    flex-direction:column;
+    gap: 2rem;
+    margin-bottom: 0rem ;
 }
-
 /*PRODUCTOS*/
-.container-products{
+
+
+
+.container-products {
+  margin-top: 40px;
+    flex: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(20rem,1fr));
+    grid-template-columns: repeat(3, minmax(0, 17rem)); 
+    justify-content: center; 
     gap: 3rem;
+    margin-left: -60px;
 }
 .card-product{
-    background-color: #FFFFFF;
-    padding: 2rem 3rem;
-    border-radius: .5rem;
-    cursor: pointer;
-    box-shadow: 0 0 .2px rgba(0,0,0,.1);
-    
+    background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card-product:hover {
+  transform: translateY(-6px);
 }
 .container-img{
     position: relative;
 } 
 .container-img img{
-    width: 100%;
-    height: 300px;
-    object-fit: cover; /* 🔹 recorta y centra la imagen sin deformarla */
-    display: block;
-    margin-bottom: 20px;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 20px;
+  padding: 0;
+
+  width: 100%;          /* Ocupa todo el ancho de su columna*/
+    /* Opcional: ancho máximo del contenedor */
+  height: 240px;        /* Alto fijo */
 }
 
 .content-card-product{
+  padding: 20px;
     display: grid;
     justify-items:center;
     grid-template-columns: 1fr 1fr;
@@ -455,11 +473,66 @@ p {
 }
 .stars i{
     font-size:1.1rem ;
-    color: #ffcd38;;
+    color: #ffcd38;
+    
 }
+
+
+
+
+
+
+
+
+
+
+/* Contenedor de la empresa y su estado */
+.tipo-empresa {
+    grid-row: 2/3;
+    grid-column: 1/2;
+    align-items: center;
+    gap: 6px;
+    
+    align-self: start; 
+    margin-top: 6px;
+}
+.nombre-empresa{ 
+    grid-column: 2/3;
+    grid-row: 2/3;
+    align-items: center;
+    gap: 6px;
+   
+    align-self: start; 
+    margin-top: 6px;
+}
+
+/* Etiquetas de tipo de empresa */
+.verificada, .pendiente {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.verificada {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.pendiente {
+  color: #856404;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+}
+
+
+
+
 .descripproduct{
     grid-row: 3/4;
-    grid-column: 1/-1;
+    grid-column: 1/3;
     text-align: justify;
     font-family: "Montserrat", sans-serif;
     font-weight: 300; /* Delgado */
@@ -468,7 +541,7 @@ p {
 
 }
 .content-card-product h3{
-    grid-row:2/3;
+    grid-row:4/5;
     grid-column:1/-1;
     text-align: center;
     justify-items: center;
@@ -484,7 +557,7 @@ p {
 .price{
     align-self: center;
     justify-content: center;
-    grid-row:4/5;
+    grid-row:6/7;
     grid-column:1/-1;
     font-size: 20px;
 }
@@ -493,16 +566,16 @@ p {
     grid-row:5/6 ;
     grid-column:1/-1;
     justify-content: center;
-    padding: 14px 20px;
-    background: linear-gradient(135deg, #F55452, #ff7675);
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #F55452, #FF7675);
     color: #fff;
 
-    font-size: 16px;
+    font-size: 0.9rem;
     font-weight: 500;
 
 
     border: none;
-    border-radius: 30px;
+    border-radius: 25px;
     cursor: pointer;
     text-decoration: none;
 
@@ -522,26 +595,31 @@ p {
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
 .button-group{
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-
-    position: absolute;
-    top:0;
-    right:-3rem;
-    z-index: -1;
-    transition:all .4s ease;
+   position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s ease;
 }
 .button-group span{
-    border: 1px solid;
-    padding: .8rem;
-
-    display:flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    cursor: pointer;
-    transition:all .4s ease;
+    background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;;
+}
+.button-group span:hover {
+  background: #F55452;
+  color: #fff;
+}
+.card-product:hover .button-group {
+  opacity: 1;
+  transform: translateX(0);
 }
 .button-group span:hover{
     background-color: #F55452 ;
@@ -552,7 +630,6 @@ p {
     z-index: 0;
     right: -1rem;
 }
-
 @media (max-width: 1200px) and (min-width: 1025px) {
     .card {
         flex: 0 0 29%; /* 3 tarjetas visibles aproximadamente */

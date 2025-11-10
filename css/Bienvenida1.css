@@ -232,6 +232,7 @@ body {
 
 .header-img {
   width: 50%;
+  height: calc(100vh); 
   text-align: center;
 }
 

@@ -31,6 +31,7 @@ body {
   display: flex;
   height: 100vh;
   backdrop-filter: blur(3px); 
+  position: relative;
 }
 
 
@@ -97,4 +98,17 @@ body {
   background:  var(--rojo-ladrillo);
   transform: scale(1.05);
 }
+.volver {
+  top: 15px;
+  left: 15px;
+  position: absolute;
+  color: #2B2B2B;
+  text-decoration: none;
+  font-size: 1.5rem; 
+  padding: 10px;
+  transition: 0.3s;
+}
 
+.volver:hover {
+  transform: scale(1.1);
+}

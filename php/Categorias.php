@@ -6,7 +6,7 @@
     <title>Productos</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/Categoria5.css">
+    <link rel="stylesheet" href="../css/Categoria8.css">
     <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
 </head>
 <body>
@@ -76,7 +76,7 @@
                     <li class="pestaña"><a href="Index.php">INICIO</a></li>
                     <li class="pestaña"><a href="Categorias.php">PRODUCTOS</a></li>
                     <li class="pestaña"><a href="#">EMPRESAS</a></li>
-                    <li class="pestaña"><a href="../html/Bienvenida.html">MÁS SOBRE NOSOTROS</a></li>
+                    <li class="pestaña"><a href="../html/Bienvenida.php">MÁS SOBRE NOSOTROS</a></li>
                     <li><a href="IniciarSesion.php" class="btn-Ingresar">Ingresar</a></li>
                 </ul>
             </nav>
@@ -85,20 +85,107 @@
     </header>
 <section class="top-productos">
     
-    <div class="store-wrapper">
-        <div class="category_list">
-            <a href="Categorias.php?categoria=all" class="category_item">Todo</a>
-            <a href="Categorias.php?categoria=1" class="category_item">Electrónica</a>
-            <a href="Categorias.php?categoria=2" class="category_item">Ropa y Accesorios</a>
-            <a href="Categorias.php?categoria=3" class="category_item">Hogar y Muebles</a>
-            <a href="Categorias.php?categoria=4" class="category_item">Alimentos y Bebidas</a>
-            <a href="Categorias.php?categoria=5" class="category_item">Salud y Belleza</a>
-            <a href="Categorias.php?categoria=6" class="category_item">Deportes y Aire Libre</a>
-            <a href="Categorias.php?categoria=7" class="category_item">Juguetes y Juegos</a>
-            <a href="Categorias.php?categoria=8" class="category_item">Libros y Material de Oficina</a>
-            <a href="Categorias.php?categoria=9" class="category_item">Automotriz</a>
-            <a href="Categorias.php?categoria=10" class="category_item">Viajes y Servicios</a>
+            <div class="store-wrapper">
+                <div class="category_list">
+            <?php
+            //? si se envia una categoria  $categoriaActiva toma ese valor, si no toma 'all'
+            if(isset($_GET['categoria'])){
+            $categoriaActiva = $_GET['categoria'];
+            } else {
+            $categoriaActiva = 'all';
+            }
+            ?>
+
+                <a href="Categorias.php?categoria=all" class="category_item 
+                <?php 
+                //Lo que hace es tenemos una categoria activa y la comparamos con cada una de las categorias si coincide le agrega la clase active
+                    if($categoriaActiva == 'all'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Todo</a>
+
+                <a href="Categorias.php?categoria=1" class="category_item 
+                <?php 
+                    if($categoriaActiva == '1'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Electrónica</a>
+
+                <a href="Categorias.php?categoria=2" class="category_item 
+                <?php 
+                    if($categoriaActiva == '2'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Ropa y Accesorios</a>
+
+                <a href="Categorias.php?categoria=3" class="category_item 
+                <?php 
+                    if($categoriaActiva == '3'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Hogar y Muebles</a>
+
+                <a href="Categorias.php?categoria=4" class="category_item 
+                <?php 
+                    if($categoriaActiva == '4'){
+                        echo 'active';
+                    } 
+                ?>">Alimentos y Bebidas</a>
+
+                <a href="Categorias.php?categoria=5" class="category_item 
+                <?php 
+                    if($categoriaActiva == '5'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Salud y Belleza</a>
+
+                <a href="Categorias.php?categoria=6" class="category_item 
+                <?php 
+                    if($categoriaActiva == '6'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Deportes y Aire Libre</a>
+
+                <a href="Categorias.php?categoria=7" class="category_item 
+                <?php 
+                    if($categoriaActiva == '7'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Juguetes y Juegos</a>
+
+                <a href="Categorias.php?categoria=8" class="category_item 
+                <?php 
+                    if($categoriaActiva == '8'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Libros y Material de Oficina</a>
+
+                <a href="Categorias.php?categoria=9" class="category_item 
+                <?php 
+                    if($categoriaActiva == '9'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Automotriz</a>
+
+                <a href="Categorias.php?categoria=10" class="category_item 
+                <?php 
+                    if($categoriaActiva == '10'){
+                        echo 'active';
+                    } 
+                ?>
+                ">Viajes y Servicios</a>
+
         </div>
+
     
 
 
@@ -119,27 +206,46 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
     $busqueda = trim($_GET['busqueda']);
 
     if ($busqueda !== '') {
-        // Normalizar espacios múltiples
+        
+
+        //preg_replace reemplazara los espcacios en blanco por un solo espacio}
+        //ejemplo: $busqueda= "uva      rica"; nos devolverá "uva rica"  
+        //*preg_replace('patrón', 'reemplazo', 'texto');
+        //  "\s+" representa  un espacio(\s)  o mas
         $busqueda = preg_replace('/\s+/', ' ', $busqueda);
-        // Separar por espacios
+
+
+
+        //usa los espacios para separar por elemento, osea encuentra un espacio y crea un elemento del array
         $terms = explode(' ', $busqueda);
         // Convertir a minúsculas
+
+        //* aplica una funcion a cada parte del array, en este cason es mb_strtolower
+
         $terms = array_map('mb_strtolower', $terms);
+
+        //*Recorre cada elemento del array y solo mantiene los que hagan que la función devuelva TRUE
+        // SI 
+
         // Eliminar palabras vacías o stopwords
+        //&terms son  todas las palabras que busco el usuario separado como array
+        //$t es una variable anónima que guarda la variable que esta siendo evaluada en ese momento por array filter
         $terms = array_filter($terms, function($t) use ($stopwords) {
+            //devuelve el elemento $t si no esta en el array stopwords
             return $t !== '' && !in_array($t, $stopwords);
-        });
+        });//$terms es filtrado por lo cual se queda solo con los elemntos que no forman parte de stopswords
 
         if (count($terms) > 0) {
             $where_parts = [];
             $params = [];
+            //Repite el where para cada palabra
             foreach ($terms as $t) {
                 $where_parts[] = "(LOWER(nombreProducto) LIKE? OR LOWER(descripcion) LIKE ?)";
-                $params[] = '%' . $t . '%';
-                $params[] = '%' . $t . '%';
+                $params[] = '%' . $t . '%'; //reemplaza el ? de nombre producto
+                $params[] = '%' . $t . '%'; //reemplaza el ? de descripcion
             }
 
-            $where_sql = implode(" $joiner ", $where_parts);
+            $where_sql = implode(" $joiner ", $where_parts); //une los los where parts de cada palabra con el joiner que elija
             $sql = "SELECT * FROM producto WHERE $where_sql  AND stock > 0 ORDER BY promedioResenas DESC, cantidadResenas DESC";
 
             $stmt = $conexion->prepare($sql);
@@ -320,8 +426,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                                     }
 
 
-                                       
-                        // Aquí va tu código para mostrar cada tarjeta
+                                            // Aquí va tu código para mostrar cada tarjeta
                         echo '<div class="card-product">';
                         echo '<div class="container-img">';
                         echo '<img src="DashboardEmpresaFormal/imgproducto/' . htmlspecialchars($fila['fotoProducto'], ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '" class="catimagen">';
@@ -331,7 +436,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         echo '<span><i class="fa-solid fa-code-compare"></i></span>';
                         echo '</div>';
                         echo '<div class="content-card-product">';
-                        echo '<div class="stars">';
+                       echo '<div class="stars">';
                                     $promedio = floatval($promedioResenas);
                                     for ($i = 1; $i <= 5; $i++) {
                                         if ($i <= floor($promedio)) {
@@ -352,8 +457,8 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         echo '</div>';
                         echo '<p class="descripproduct">' . htmlspecialchars($fila['descripcion'], ENT_QUOTES, 'UTF-8') . '</p>';
                        
-                        echo '<h3class="nombreEmpresa">' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
-                     
+                        echo '<h3 >' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
+                        
                         //MUSTRA EL NOMBRE DE LA EMPRESA
                        
                        echo '<div class="tipo-empresa">';
@@ -364,7 +469,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                             echo '<span class="pendiente">Informal</span>';
                         }
                     echo '</div>';
-
+  
 
                     echo '<div class="nombre-empresa">';
 
@@ -378,13 +483,14 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
 
                         //!MAS INFORMACIÓN
                         //!EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
-                          echo '<a href="productos.php?id=' . $idproducto . 
+                       echo '<a href="productos.php?id=' . $idproducto . 
                         '&empresa=' . $idEmpresa . 
                         '&tipoempresa=' . $tipoEmpresa . 
                         '&entroproducto=entro" class="btn-1">Más Información</a>';
-                      
+
                         echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
                         echo '</div></div></div>';
+                      
                         }
                     } else {
                         echo "<p>No hay productos en esta categoría.</p>";
@@ -516,18 +622,18 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                                         $nombreEmpresa= $row['nombreEmpresa'];
                                         $tipoEmpresa=$row['tipoEmpresa'];
                                     }
-
-
-                                        echo '<div class="card-product">';
-                                        echo '<div class="container-img">';
-                                        echo '<img src="DashboardEmpresaFormal/imgproducto/' . htmlspecialchars($fotoProducto, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($nombreProducto, ENT_QUOTES, 'UTF-8') . '" class="catimagen">';
-                                        echo '<div class="button-group">';
-                                        echo '<span><i class="fa-regular fa-eye"></i></span>';
-                                        echo '<span><i class="fa-regular fa-heart"></i></span>';
-                                        echo '<span><i class="fa-solid fa-code-compare"></i></span>';
-                                        echo '</div>';
-                                        echo '<div class="content-card-product">';
-                                        echo '<div class="stars">';
+                                    
+                        // Aquí va tu código para mostrar cada tarjeta
+                        echo '<div class="card-product">';
+                        echo '<div class="container-img">';
+                        echo '<img src="DashboardEmpresaFormal/imgproducto/' . htmlspecialchars($fila['fotoProducto'], ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '" class="catimagen">';
+                        echo '<div class="button-group">';
+                        echo '<span><i class="fa-regular fa-eye"></i></span>';
+                        echo '<span><i class="fa-regular fa-heart"></i></span>';
+                        echo '<span><i class="fa-solid fa-code-compare"></i></span>';
+                        echo '</div>';
+                        echo '<div class="content-card-product">';
+                       echo '<div class="stars">';
                                     $promedio = floatval($promedioResenas);
                                     for ($i = 1; $i <= 5; $i++) {
                                         if ($i <= floor($promedio)) {
@@ -546,13 +652,13 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
 
 
                         echo '</div>';
-                                        echo '<p class="descripproduct">' . htmlspecialchars($descripcion, ENT_QUOTES, 'UTF-8') . '</p>';
-                                    
-                                        echo '<h3>' . htmlspecialchars($nombreProducto, ENT_QUOTES, 'UTF-8') . '</h3>';
-                                        
-                                        //MUSTRA EL NOMBRE DE LA EMPRESA
-                                    
-                                       echo '<div class="tipo-empresa">';
+                        echo '<p class="descripproduct">' . htmlspecialchars($fila['descripcion'], ENT_QUOTES, 'UTF-8') . '</p>';
+                       
+                        echo '<h3 >' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
+                        
+                        //MUSTRA EL NOMBRE DE LA EMPRESA
+                       
+                       echo '<div class="tipo-empresa">';
 
                         if($tipoEmpresa=="formal"){
                             echo '<span class="verificada"> Formal</span>';
@@ -560,7 +666,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                             echo '<span class="pendiente">Informal</span>';
                         }
                     echo '</div>';
-
+  
 
                     echo '<div class="nombre-empresa">';
 
@@ -570,15 +676,19 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         } else {
                             echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
                         }
-                    echo '</div>'; 
+                    echo '</div>';  
 
-                                         echo '<a href="productos.php?id=' . $idproducto . 
+                        //!MAS INFORMACIÓN
+                        //!EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
+                       echo '<a href="productos.php?id=' . $idproducto . 
                         '&empresa=' . $idEmpresa . 
                         '&tipoempresa=' . $tipoEmpresa . 
                         '&entroproducto=entro" class="btn-1">Más Información</a>';
 
-                                        echo '<p class="price">' . number_format($precio, 2) . ' Bs.</p>';
-                                        echo '</div></div></div>';  
+                        echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
+                        echo '</div></div></div>';
+                        
+                        
                         }
                     } else {
                         echo "<p>No hay productos en esta categoría.</p>";
@@ -593,5 +703,6 @@ $conexion->close();
         </div>
         
     </section>
+</main>
 </body>
 </html>

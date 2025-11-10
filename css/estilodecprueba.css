@@ -1,3 +1,4 @@
+
 .registro-body {
   font-family: 'Montserrat', sans-serif;  /* Fuente del texto */
   margin: 0;                              /* Quita márgenes del body */
@@ -83,4 +84,20 @@
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); } /* Empieza abajo y oculto */
   to   { opacity: 1; transform: translateY(0); }    /* Termina visible y arriba */
+}
+
+
+.volver {
+  top: 15px;
+  left: 15px;
+  position: absolute;
+  color: #2B2B2B;
+  text-decoration: none;
+  font-size: 1.5rem; 
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.volver:hover {
+  transform: scale(1.1);
 }

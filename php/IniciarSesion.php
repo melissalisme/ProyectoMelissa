@@ -88,7 +88,7 @@ Swal.fire({
       </div>
 
      
-      <p>¿No tienes una cuenta? <a href="../html/QueSoy.html">Crear una</a></p>
+      <p>¿No tienes una cuenta? <a href="../html/CrearCuenta.html">Crear una</a></p>
     </div>
 
   

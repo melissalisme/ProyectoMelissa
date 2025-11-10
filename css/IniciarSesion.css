@@ -208,11 +208,18 @@ body {
   transform: scale(1.05);
 }
 
-.volver{
-  top: 10px;
-  left: 10px;
+
+.volver {
+  top: 15px;
+  left: 15px;
   position: absolute;
-  align-items: baseline;
   color: #2B2B2B;
   text-decoration: none;
+  font-size: 1.5rem; 
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.volver:hover {
+  transform: scale(1.1);
 }

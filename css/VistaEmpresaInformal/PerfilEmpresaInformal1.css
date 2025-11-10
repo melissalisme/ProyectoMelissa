@@ -1,0 +1,516 @@
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    line-height: 1.4;
+    
+}
+:root {
+  --rojo-ladrillo: #D44D40;
+  --rosa-claro: #F9D8D6;
+  --coral: #ECAFA6;
+  --verde-hoja: #B2BEAB;
+  --verde-musgo: #737A57;
+  --terracota: #D6714E;
+  --verde: #A6A98D;
+  --arena: #F2E1CD;
+  --blanco: #FFFFFF;
+  --gris: #F8F8F8;
+  --negro: #2B2B2B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    
+    color: #404040;
+    font-family: "Monserrat", sans-serif;
+    position: relative;
+
+}
+
+
+
+/*=====================================
+estilos de la utilidad
+Copiar esto
+=====================================*/
+.seccion-perfil-usuario .perfil-usuario-body,
+.seccion-perfil-usuario {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+}
+
+.seccion-perfil-usuario .perfil-usuario-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada {
+    display: block;
+    position: relative;
+    width: 90%;
+    height: 17rem;
+    background-image: linear-gradient(45deg,#ff2e2b,var(--terracota), #e77d5a);
+    border-radius: 0 0 20px 20px;
+    background-image:url(../../img/perfiles/portada\ diptico.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada .boton-portada {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 25px;
+    background-color: rgba(0, 0, 0, .5);
+    color: #fff;
+    cursor: pointer;
+}
+
+.seccion-perfil-usuario .perfil-usuario-portada .boton-portada i {
+    margin-right: 1rem;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar {
+    display: flex;
+    width: 250px;
+    height: 250px;
+    align-items: center;
+    justify-content: center;
+    border: 7px solid #FFFFFF;
+    background-color: #DFE5F2;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .2);
+    position: absolute;
+    bottom: -100px;
+    left: calc(50% - 110px);
+    z-index: 1;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    position: relative;
+    border-radius: 50%;
+}
+
+.seccion-perfil-usuario .perfil-usuario-avatar .boton-avatar {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    border: 0;
+    background-color: #fff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .2);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    
+}
+.perfil-usuario-body{
+    margin-top: 60px;
+}
+.seccion-perfil-usuario .perfil-usuario-body {
+    width: 100%;
+    position: relative;
+    max-width: 900px;
+}
+
+.seccion-perfil-usuario .perfil-usuario-body .titulo {
+    display: block;
+    width: 100%;
+    font-size: 2.8em;
+    padding-bottom: 20px;
+    margin-bottom: 0.5rem;
+}
+
+.seccion-perfil-usuario .perfil-usuario-body .texto {
+    color: #848484;
+    font-size: 1em;
+}
+
+.seccion-perfil-usuario .perfil-usuario-bio,.seccion-perfil-usuario .perfil-usuario-cambiar  {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .1);
+    background-color: #fff;
+    border-radius: 15px;
+    width: 100%;
+}
+
+.seccion-perfil-usuario .perfil-usuario-bio {
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+.botenes-bio{
+    margin: 0 auto;
+    padding: 10px;
+    align-items: center;
+    
+}
+.BtnDatosPersonales i, .BtnAyuda i{
+    font-size:1.1rem ;
+    color: #FFFFFF;
+    margin-right: 20px;
+    text-decoration: none;
+}
+.BtnAyuda, .BtnDatosPersonales {
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--rojo-ladrillo);
+    color: var(--blanco);
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-inline-start: 7px;
+
+    /* Estas líneas integradas */
+    text-decoration: none; 
+    display: inline-flex;  
+    align-items: center;
+    justify-content: center;
+}
+
+.BtnAyuda:hover, .BtnDatosPersonales:hover {
+    background: var(--terracota);
+    transform: scale(1.05);
+}
+
+.seccion-perfil-usuario .lista-datos {
+    width: 50%;
+    list-style: none;
+}
+.perfil-usuario-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    line-height: 1.7rem;
+    margin-bottom: 30px;
+}
+.perfil-usuario-footer i{
+    margin-right: 15px;
+}
+.perfil-usuario-footer .PerfilTitulo{
+    font-size:24px;
+}
+.seccion-perfil-usuario .lista-datos li {
+    padding: 5px 0;
+}
+
+.seccion-perfil-usuario .lista-datos li>.icono {
+    margin-right: 1rem;
+    font-size: 11.5rem;
+    vertical-align: middle;
+}
+
+.seccion-perfil-usuario .redes-sociales {
+    position: absolute;
+    right: calc(0px - 50px - 1rem);
+    top: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.seccion-perfil-usuario .redes-sociales .boton-redes {
+    border: 0;
+    background-color: #fff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, .2);
+    font-size: 1.3rem;
+}
+
+.seccion-perfil-usuario .redes-sociales .boton-redes+.boton-redes {
+    margin-top: .5rem;
+}
+
+.seccion-perfil-usuario .boton-redes.facebook {
+    background-color: #0905ff;
+}
+
+.seccion-perfil-usuario .boton-redes.instagram {
+    background: linear-gradient(45deg, #FF2DFD, #40A7FF);
+}
+.seccion-perfil-usuario .redes-sociales .boton-redes.tiktok {
+  background-color: #000000 !important;
+  color: #fff !important;
+}
+
+
+
+/*----------------------------------PRODUCTOS CATALOGO------------------------*/
+
+.heading-1{
+    
+    text-align: center;
+    font-size: 2rem; 
+    font-weight: 700;
+    color: #2e2e2e; /* marrón rojizo intenso */
+}
+/* ------------------ CATÁLOGO ------------------ */
+.top-productos{
+    padding: 40px;
+    display: flex;
+    flex-direction:column;
+    gap: 2rem;
+    margin-bottom: 0rem ;
+    width: 100%;
+}
+/*PRODUCTOS*/
+
+.container-products {
+    margin-top: 40px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 17rem)); 
+    justify-content: center; 
+    gap: 3rem;
+    margin-left: 0;
+}
+
+.card-product{
+    background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card-product:hover {
+  transform: translateY(-6px);
+}
+.container-img{
+    position: relative;
+} 
+.container-img img{
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 20px;
+  padding: 0;
+
+  width: 100%;          /* Ocupa todo el ancho de su columna*/
+    /* Opcional: ancho máximo del contenedor */
+  height: 240px;        /* Alto fijo */
+}
+
+.content-card-product{
+  padding: 20px;
+    display: grid;
+    justify-items:center;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows:repeat(5, min-content) ;
+    row-gap: 1rem;
+}
+.stars{
+    grid-row: 1/2;
+    grid-column: 1/-1;
+}
+.stars i{
+    font-size:1.1rem ;
+    color: #ffcd38;
+    
+}
+
+
+
+
+
+
+
+
+
+
+/* Contenedor de la empresa y su estado */
+.tipo-empresa {
+    grid-row: 2/3;
+    grid-column: 1/2;
+    align-items: center;
+    gap: 6px;
+    
+    align-self: start; 
+    margin-top: 6px;
+}
+.nombre-empresa{ 
+    grid-column: 2/3;
+    grid-row: 2/3;
+    align-items: center;
+    gap: 6px;
+   
+    align-self: start; 
+    margin-top: 6px;
+}
+.nom{
+color:#D44D40;
+}
+.nombre-empresa a{
+text-decoration: none;
+}
+/* Etiquetas de tipo de empresa */
+.verificada, .pendiente {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.verificada {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.pendiente {
+  color: #856404;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+}
+
+
+
+
+.descripproduct{
+    grid-row: 3/4;
+    grid-column: 1/3;
+    text-align: justify;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300; /* Delgado */
+    font-size: 20px;
+    color: #424242;
+
+}
+.content-card-product h3{
+    grid-row:4/5;
+    grid-column:1/-1;
+    text-align: center;
+    justify-items: center;
+
+    font-family:"Montserrat", sans-serif;
+    font: weight 500px;;
+    font-size:  1.6em;
+    cursor: pointer;
+}
+.content-card-product h3:hover{
+    color:#D44D40;
+}
+.price{
+    align-self: center;
+    justify-content: center;
+    grid-row:6/7;
+    grid-column:1/-1;
+    font-size: 20px;
+}
+.btn-1 {
+    align-self: center;
+    grid-row:5/6 ;
+    grid-column:1/-1;
+    justify-content: center;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #F55452, #FF7675);
+    color: #fff;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn-1:hover {
+    align-self: center;
+    background: linear-gradient(135deg, #ff6b6b, #ff8787);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0l 6px 14px rgba(0,0,0,0.2);
+}
+
+.btn-1:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.button-group{
+   position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s ease;
+}
+.button-group span{
+    background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;;
+}
+.button-group span:hover {
+  background: #F55452;
+  color: #fff;
+}
+.card-product:hover .button-group {
+  opacity: 1;
+  transform: translateX(0);
+}
+.button-group span:hover{
+    background-color: #F55452 ;
+    color: #FFFFFF;
+    border: none;
+}
+.card-product:hover .button-group{
+    z-index: 0;
+    right: -1rem;
+}
+
+.volver {
+  top: 10px;
+  left: 10px;
+  position: absolute;
+  color: #2B2B2B;
+  text-decoration: none;
+  font-size: 1.5rem; 
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.volver:hover {
+  transform: scale(1.1);
+}

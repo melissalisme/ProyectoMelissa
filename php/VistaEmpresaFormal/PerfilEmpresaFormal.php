@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
     
     
-    <link rel="stylesheet" href="../../css/VistaEmpresaFormal/PerfilEF3.css">
+    <link rel="stylesheet" href="../../css/VistaEmpresaFormal/PerfilEF5.css">
     
     
     <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
@@ -19,6 +19,8 @@
 </head>
 
 <body>
+     <a href="../Categorias.php" class="volver"><i class="fa-solid fa-chevron-left"></i></a>
+
     <?php
       include('../conexion.php');
       session_start();
@@ -84,15 +86,22 @@
         
         <div class="perfil-usuario-body">
             <div class="perfil-usuario-bio">
+                
                 <?php
                 
 
-                echo'<h3 class="titulo">'.$nombreEmpresa.'</h3>';
-                echo'<p class="texto">'.$descripcionEmpresa.'</p>';  
-                echo'<p class="texto">'.$seprec.'</p>'; 
-                echo'<p class="texto">'.$nit.'</p>';   
+                echo '<h3 class="titulo">'.$nombreEmpresa.'</h3><br>';
+                echo '<p class="texto">'.$descripcionEmpresa.'</p><br>';  
+                
                 ?>
-                    
+                <div class="botenes-bio">
+                        <?php
+                        echo '<a href="DatosLegales.php?empresa=' . $idEmpresa .
+                       '" class="BtnDatosPersonales"><i class="fa-solid fa-user"></i>Informacion</a>';
+                        ?>
+                        
+
+                </div>   
             </div>
             <div class="redes-sociales">
     <?php
@@ -113,22 +122,7 @@
 
 
 
-    <div class="documentos">
-        <div class="grupo">
-            <h3>NIT</h3>
-            <div class="fotonit">
-                <img src="../documentos/<?php echo $fotoNIT; ?>" alt="img-avatar">
-            </div>
-        </div>
-
-        <div class="grupo">
-            <h3>SEPREC</h3>
-            <div class="fotoseprec">
-                <img src="../documentos/<?php echo $fotoSEPREC; ?>" alt="img-avatar">
-            </div> 
-        </div>
-    </div>
-
+    
 
 
 
@@ -144,33 +138,79 @@
 $sqlProducto = "SELECT * FROM producto WHERE idEmpresa = $idEmpresa";
 $resultadoProducto = mysqli_query($conexion, $sqlProducto);
 
+
 if ($resultadoProducto && $resultadoProducto->num_rows > 0) {
     while ($fila = $resultadoProducto->fetch_assoc()) {
 
         $fotoProducto= htmlspecialchars($fila['fotoProducto'], ENT_QUOTES, 'UTF-8');
-        echo '<div class="card-product">';
-        echo '<div class="container-img">';
-        echo '<img src="../DashboardEmpresaFormal/imgproducto/' .$fotoProducto . '" alt="' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '" class="catimagen">';
-        echo '<div class="button-group">';
-        echo '<span><i class="fa-regular fa-eye"></i></span>';
-        echo '<span><i class="fa-regular fa-heart"></i></span>';
-        echo '<span><i class="fa-solid fa-code-compare"></i></span>';
-        echo '</div>';
-        echo '</div>';
-        echo '<div class="content-card-product">';
-        echo '<div class="stars">';
-        echo '<i class="fa-solid fa-star"></i>';
-        echo '<i class="fa-solid fa-star"></i>';
-        echo '<i class="fa-solid fa-star"></i>';
-        echo '<i class="fa-solid fa-star"></i>';
-        echo '<i class="fa-regular fa-star"></i>';
-        echo '</div>';
-        echo '<p class="descripproduct">' . htmlspecialchars($fila['descripcion'], ENT_QUOTES, 'UTF-8') . '</p>';
-        echo '<h3>' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
-        echo '<button class="btn-1">Más Información</button>';
-        echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
-        echo '</div>';
-        echo '</div>';
+        $promedioResenas=$fila['promedioResenas'];
+        $idproducto=$fila['idProducto'];
+
+                        // Aquí va tu código para mostrar cada tarjeta
+                        echo '<div class="card-product">';
+                        echo '<div class="container-img">';
+                        echo '<img src="../DashboardEmpresaFormal/imgproducto/' . htmlspecialchars($fila['fotoProducto'], ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '" class="catimagen">';
+                        echo '<div class="button-group">';
+                        echo '<span><i class="fa-regular fa-eye"></i></span>';
+                        echo '<span><i class="fa-regular fa-heart"></i></span>';
+                        echo '<span><i class="fa-solid fa-code-compare"></i></span>';
+                        echo '</div>';
+                        echo '<div class="content-card-product">';
+                       echo '<div class="stars">';
+                                    $promedio = floatval($promedioResenas);
+                                    for ($i = 1; $i <= 5; $i++) {
+                                        if ($i <= floor($promedio)) {
+                                            // Estrella llena
+                                            echo '<i class="fa-solid fa-star"></i>';
+                                        } elseif ($i - 0.5 <= $promedio) {
+                                            // Media estrella
+                                            echo '<i class="fa-solid fa-star-half-stroke"></i>';
+                                        } else {
+                                            // Estrella vacía
+                                            echo '<i class="fa-regular fa-star"></i>';
+                                        }
+                                    }
+                                    
+                                    echo '<span class="rating-number"> ' . number_format($promedio, 1) . '</span>';
+
+
+                        echo '</div>';
+                        echo '<p class="descripproduct">' . htmlspecialchars($fila['descripcion'], ENT_QUOTES, 'UTF-8') . '</p>';
+                       
+                        echo '<h3 >' . htmlspecialchars($fila['nombreProducto'], ENT_QUOTES, 'UTF-8') . '</h3>';
+                        
+                        //MUSTRA EL NOMBRE DE LA EMPRESA
+                       
+                       echo '<div class="tipo-empresa">';
+
+                        if($tipoEmpresa=="formal"){
+                            echo '<span class="verificada"> Formal</span>';
+                        } else {
+                            echo '<span class="pendiente">Informal</span>';
+                        }
+                    echo '</div>';
+  
+
+                    echo '<div class="nombre-empresa">';
+
+
+                        if($tipoEmpresa=="informal"){
+                            echo '<a href="PerfilEmpresaInformal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        } else {        
+                            echo '<a href="PerfilEmpresaFormal.php?empresa='.$idEmpresa. '" class="nom">'.$nombreEmpresa.'</a>';
+                        }
+                    echo '</div>';   
+
+                        //!MAS INFORMACIÓN
+                        //!EL BOTON GUARDA LOS ID EN UN GET id y un  GET empresa
+                       echo '<a href="../productos.php?id=' . $idproducto . 
+                        '&empresa=' . $idEmpresa . 
+                        '&tipoempresa=' . $tipoEmpresa . 
+                        '&entroPerfil=formal' . 
+                        '&entroproducto=entro" class="btn-1">Más Información</a>';
+
+                        echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
+                        echo '</div></div></div>';
     }
 } else {
     echo "<p>No se encontraron productos.</p>";

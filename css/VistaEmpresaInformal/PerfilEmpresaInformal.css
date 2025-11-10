@@ -441,3 +441,17 @@ background: #fff;
     z-index: 0;
     right: -1rem;
 }
+.volver {
+  top: 10px;
+  left: 10px;
+  position: absolute;
+  color: #2B2B2B;
+  text-decoration: none;
+  font-size: 1.5rem; 
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.volver:hover {
+  transform: scale(1.1);
+}

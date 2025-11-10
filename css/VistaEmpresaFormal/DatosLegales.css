@@ -1,0 +1,175 @@
+/* ===================== Reset y estilos base ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fcfcfc;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ===================== Contenedor principal ===================== */
+.registro-body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    padding: 20px;
+}
+
+/* ===================== Grid general ===================== */
+.registro-fondo {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas */
+    grid-template-rows: 100vh 100vh; /* Fila 1 y fila 2 ocupan toda la pantalla cada una */
+    gap: 20px;
+    justify-items: center;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ===================== Fila 1: Logo ===================== */
+.Logo-container {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* ===================== Fila 1: Formulario ===================== */
+.registro-container {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centrado vertical */
+    width: 100%;
+}
+
+.registro-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 40px 40px 40px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 600px;
+}
+
+.tituloDatosP {
+    color: #E94E2F;
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario label {
+    font-weight: 600;
+    color: #2A4D4F;
+}
+
+.formulario input,
+.formulario select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+/* ===================== Fila 2: NIT y SEPREC ===================== */
+.nit, .seprec {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center;     /* Centra horizontalmente */
+    gap: 10px;
+}
+
+.nit {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+}
+
+.seprec {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+}
+
+.fotonit, .fotoseprec {
+    width: 90%;
+    max-height: 80%;
+    padding: 1rem;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.fotonit img, .fotoseprec img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+.volver {
+  top: 10px;
+  left: 10px;
+  position: absolute;
+  color: #2B2B2B;
+  text-decoration: none;
+  font-size: 1.5rem; 
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.volver:hover {
+  transform: scale(1.1);
+}
+/* ===================== Responsive ===================== */
+@media (max-width: 900px) {
+    .registro-fondo {
+        grid-template-columns: 1fr;  /* Una columna */
+        grid-template-rows: auto auto auto auto; /* 4 filas verticales */
+    }
+
+    .Logo-container, .registro-container, .nit, .seprec {
+        grid-column: 1 / 2;
+        grid-row: auto;
+        width: 100%;
+    }
+
+    .logo img {
+        width: 80%;
+    }
+
+    .registro-box {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .fotonit, .fotoseprec {
+        width: 90%;
+        max-height: 300px;
+    }
+}

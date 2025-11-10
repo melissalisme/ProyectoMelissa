@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Detalle del Producto | VLEB</title>
-  <link rel="stylesheet" href="../css/productos2.css">
+  <title>Detalle del Producto</title>
+  <link rel="stylesheet" href="../css/productos4.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
   
@@ -12,9 +12,12 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
+  
   <!-- ======= MENÚ SUPERIOR ======= -->
 <header>
+
 <div class="menu">
+  
             <div class="top-row">
                 <form class="search" role="search" aria-label="Buscar en VLEB" method="get"  action="Categorias.php">
                     <input type="search" placeholder="Buscar productos…" name="busqueda" value="<?php echo $_REQUEST['nombre'] ?? ''; ?>">
@@ -89,7 +92,7 @@
                     <li class="pestaña"><a href="Index.php">INICIO</a></li>
                     <li class="pestaña"><a href="Categorias.php">PRODUCTOS</a></li>
                     <li class="pestaña"><a href="#">EMPRESAS</a></li>
-                    <li class="pestaña"><a href="../html/Bienvenida.html">MAS SOBRE NOSOTROS</a></li>
+                    <li class="pestaña"><a href="../html/Bienvenida.php">MAS SOBRE NOSOTROS</a></li>
                     <li><a href="IniciarSesion.php" class="btn-Ingresar">Ingresar</a></li>
                 </ul>
             </nav>
@@ -102,8 +105,25 @@
    
       $idProducto= $_GET['id'];
       $idEmpresa = $_GET['empresa'];
+    ?>
+    <?php
+        if(isset($_GET['entroPerfil']) AND $_GET['entroPerfil']=="formal"){
+         echo '<a href="VistaEmpresaFormal/PerfilEmpresaFormal.php?empresa=' . $idEmpresa . '" class="volver"><i class="fa-solid fa-chevron-left"></i></a>';
+
+        }else if(isset($_GET['entroPerfil']) AND $_GET['entroPerfil']=="informal"){
+          echo '<a href="VistaEmpresaInformal/PerfilEmpresaInformal.php?empresa=' . $idEmpresa . '" class="volver"><i class="fa-solid fa-chevron-left"></i></a>';
+
+        }else{
+           echo'<a href="Categorias.php" class="volver"><i class="fa-solid fa-chevron-left"></i></a>';
+        }
+    ?>
+   
+
+    
+    <?php
       $sqlEmpresa="SELECT *FROM empresa WHERE idEmpresa=$idEmpresa";
       $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
+
       while($row = mysqli_fetch_assoc($resultEmpresa)){
         $nombreEmpresa= $row['nombreEmpresa'];
         $tipoEmpresa=$row['tipoEmpresa'];
@@ -138,6 +158,8 @@
 
   </section>
 
+
+  
    <!---//?-- ======= DETALLE DEL PRODUCTO ======= ------>
   <main class="producto-detalle container">
     <div class="imagen-producto">
