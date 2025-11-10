@@ -15,9 +15,6 @@
                     session_start();
                     include('../conexion.php');
 
-
-                   
-                    
                     $fotoPerfil=$_SESSION['fotoPerfil'];
                      $nombre=$_SESSION['nombre'];
                     ?>

@@ -42,7 +42,7 @@ while($rowEmpresa = mysqli_fetch_assoc($resultEmpresa)){
 
 <body class="registro-body">
 <?php
-echo '<a href="PerfilEmpresaFormal.php?empresa=' . $idEmpresa . 
+echo '<a href="PerfilEmpresaInformal.php?empresa=' . $idEmpresa . 
      '&tipoempresa=' . $tipoEmpresa . '" class="volver">
      <i class="fa-solid fa-chevron-left"></i>
      </a>';

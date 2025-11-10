@@ -194,6 +194,24 @@ Copiar esto
     transform: scale(1.05);
 }
 
+.btn-whatsapp {
+    margin-left:10px ;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #25D366;
+    color: white;
+    padding: 15px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+}
+
 .seccion-perfil-usuario .lista-datos {
     width: 50%;
     list-style: none;

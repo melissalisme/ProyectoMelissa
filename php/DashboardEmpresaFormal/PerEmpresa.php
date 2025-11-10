@@ -25,6 +25,7 @@
     session_start();
     include('../conexion.php');
     $fotoPerfil=$_SESSION['fotoPerfil'];
+    $nombre=$_SESSION['nombre'];
     
 ?>
 
@@ -56,7 +57,7 @@ Swal.fire({
     <div class="side-content">
       <div class="profile">
         <img class="profile-img" src="../images/<?php echo $fotoPerfil; ?>" alt="Perfil"> 
-        <h4>Eva Garcia</h4>
+        <h4><?php echo $nombre; ?></h4>
         <a href="#">Editar Perfil</a>
       </div>
 

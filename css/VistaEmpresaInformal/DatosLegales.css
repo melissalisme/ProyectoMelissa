@@ -23,7 +23,7 @@ body, html {
 
 /* ===================== Grid general ===================== */
 .registro-fondo {
-    
+    margin-top: 80px;
     display: grid;
     grid-template-columns: 1fr 1fr; /* Dos columnas */
     gap: 20px;

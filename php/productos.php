@@ -184,18 +184,18 @@
 
       <button class="btn-pedido">Realizar Pedido</button>
       
-     <?php
-$numeroEmpresa = "591" . $numeroEmpresa; // Código de país + número
-$mensaje = "Hola, vi su producto en la plataforma. Me interesaría obtener más información sobre el producto: " . $nombreProducto;
+      <?php
+      $numeroEmpresa = "591" . $numeroEmpresa; // Código de país + número
+      $mensaje = "Hola, vi su producto en la plataforma. Me interesaría obtener más información sobre el producto: " . $nombreProducto;
 
-// Convertimos todo el mensaje a URL seguro
-$mensajeSeguro = urlencode($mensaje);
+      // Convertimos todo el mensaje a URL seguro
+      $mensajeSeguro = urlencode($mensaje);
 
-// Generamos el enlace
-echo '<a href="https://wa.me/' . $numeroEmpresa . '?text=' . $mensajeSeguro . '" target="_blank" class="btn-whatsapp">
-        <i class="fa-brands fa-whatsapp"></i> Contactar
-      </a>';
-?>
+      // Generamos el enlace
+      echo '<a href="https://wa.me/' . $numeroEmpresa . '?text=' . $mensajeSeguro . '" target="_blank" class="btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Contactar
+            </a>';
+      ?>
 
 
     </div>

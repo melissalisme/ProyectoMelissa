@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
     
     
-    <link rel="stylesheet" href="../../css/VistaEmpresaInformal/PerfilEmpresaInformal1.css">
+    <link rel="stylesheet" href="../../css/VistaEmpresaInformal/PerfilEmpresaInformal2.css">
     
     
     <link rel="stylesheet" href="../../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
@@ -77,15 +77,24 @@
 
                 echo'<h3 class="titulo">'.$nombreEmpresa.'</h3>';
                 echo'<p class="texto">'.$descripcionEmpresa.'</p>';    
-                
+                 
                 ?>
-
+                
                 <div class="botenes-bio">
                         <?php
                         echo '<a href="DatosLegales.php?empresa=' . $idEmpresa .
                        '" class="BtnDatosPersonales"><i class="fa-solid fa-user"></i>Informacion</a>';
-                        ?>
                         
+                        $numeroEmpresa = "591" . $nroTelefono; // Código de país + número
+                        $mensaje = "Hola, vi sus productos en la plataforma MIPYME market. Me interesaría obtener más información";
+                        // Convertimos todo el mensaje a URL seguro
+                        $mensajeSeguro = urlencode($mensaje);
+
+                        // Generamos el enlace
+                        echo '<a href="https://wa.me/' . $numeroEmpresa . '?text=' . $mensajeSeguro . '" target="_blank" class="btn-whatsapp">
+                                <i class="fa-brands fa-whatsapp"></i> Contactar
+                                </a>';
+                        ?>
 
                 </div>   
                     

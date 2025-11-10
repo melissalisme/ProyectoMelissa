@@ -536,6 +536,9 @@ height: 350px;
 }
 }
 @media(max-width: 1024px) {
+  .container-products {
+    grid-template-columns: repeat(1, minmax(0, 17rem));
+  }
 .container-img img{
 height: 300px;
 }

@@ -17,7 +17,7 @@
 <?php
   session_start();
   include('../conexion.php');
-
+  $nombre=$_SESSION['nombre'];
   $fotoPerfil=$_SESSION['fotoPerfil'];
   ?>
   <!-- Sidebar -->
@@ -30,7 +30,7 @@
     <div class="side-content">
       <div class="profile">
         <img class="profile-img"  src="../images/<?php echo $fotoPerfil; ?>" alt="Perfil"> 
-        <h4>Eva Garcia</h4>
+        <h4><?php echo $nombre; ?></h4>
         <a href="#">Editar Perfil</a>
       </div>
 
@@ -61,7 +61,7 @@
         <div class="header-menu">
           <div class="user">
             <span class="las la-power-off"></span>
-            <span><a href="#">Salir</a></span>
+            <span><a href="../CerrarSesion.php">Salir</a></span>
           </div>
         </div>
       </div>

@@ -14,12 +14,9 @@
 <body>
 <?php
                     session_start();
-                    include('../conexion.php');
-
-
-                   
-                    
+                    include('../conexion.php');               
                     $fotoPerfil=$_SESSION['fotoPerfil'];
+                    $nombre=$_SESSION['nombre'];
                     ?>
     <!-- Sidebar -->
     <input type="checkbox" id="menu-toggle">
@@ -31,7 +28,7 @@
     <div class="side-content">
         <div class="profile">
        <img class="profile-img" src="../images/<?php echo $fotoPerfil; ?>" alt="Perfil"> 
-        <h4>Eva Garcia</h4>
+        <h4><?php echo $nombre; ?></h4>
         <a href="#">Editar Perfil</a>
         </div>
 

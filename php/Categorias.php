@@ -6,7 +6,7 @@
     <title>Productos</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/Categoria8.css">
+    <link rel="stylesheet" href="../css/Categoria9.css">
     <link rel="stylesheet" href="../fontawesome/fontawesome-free-7.0.1-web/css/all.css">
 </head>
 <body>
