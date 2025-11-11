@@ -53,7 +53,7 @@ Swal.fire({
       <div class="profile">
         <img class="profile-img" src="../images/<?php echo $fotoPerfil; ?>" alt="Perfil"> 
         <h4><?php echo $nombres; ?></h4>
-        <a href="#">Editar Perfil</a>
+        <a href="../CerrarSesion.php">Editar Perfil</a>
       </div>
 
       <div class="side-menu">
@@ -65,8 +65,10 @@ Swal.fire({
             <li><a href="Empresas.php"><span class="fa-solid fa-building-user"></span><small>Empresas</small></a></li>
             <li><a href="EmpresasBanneadas.php"><span class="fa-solid fa-ban"></span><small>Empresas Banneadas</small></a></li>
              <li><a href="InventarioEmpresa.php"><span class="fa-solid fa-boxes-stacked"></span><small>Empresas Inventario</small></a></li>
-             <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registro Inventario</small></a></li>
-            
+            <li><a href="RegistroInv.php" class="active"><span class="las la-edit"></span><small>Registro Inventario</small></a></li>
+            <li><a href="BannearEmpresas.php"><span class="fa-solid fa-user-slash"></span><small>Bannear Empresas</small></a></li>
+             
+           
         </ul>
       </div>
     </div>

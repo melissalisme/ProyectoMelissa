@@ -45,7 +45,7 @@ if (isset($_POST['enviarResena'])) {
                         
     mysqli_query($conexion, $sqlACantidadResenas);
 
-
+    
    
 
     //!REDIRIGIR A LA PAGINA PRODUCTO

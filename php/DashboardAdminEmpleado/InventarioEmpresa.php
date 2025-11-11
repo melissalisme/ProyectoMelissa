@@ -45,6 +45,7 @@
             <li><a href="EmpresasBanneadas.php"><span class="fa-solid fa-ban"></span><small>Empresas Banneadas</small></a></li>
              <li><a href="InventarioEmpresa.php" class="active"><span class="fa-solid fa-boxes-stacked"></span><small>Empresas Inventario</small></a></li>
              <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registro Inventario</small></a></li>
+             <li><a href="BannearEmpresas.php"><span class="fa-solid fa-user-slash"></span><small>Bannear Empresas</small></a></li>
             
         </div>
     </div>
@@ -92,7 +93,7 @@
                 //Para buscar en el inventario
                 //$where="WHERE nombreProducto LIKE '%" .$busqueda . "%' OR
                 //descripcion LIKE '%" .$busqueda . "%' ";
-                $where="WHERE idProducto LIKE '%" .$busqueda. "%' ";
+                $where="WHERE idProducto= $busqueda; ";
                 $sql ="SELECT *FROM producto $where";
          $resultado = mysqli_query($conexion,$sql);
          

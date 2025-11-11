@@ -11,7 +11,7 @@ if(isset($_POST['accion']) AND $_POST['accion']=='modificar') {
 //*$_FILES es un array asociativo multidimensional que contiene información sobre los archivos subidos.
     $fotoProducto       = $_FILES['fotoProducto'];
 //Carpeta en la que se guardará
-  $directorio_destino = "../imgproducto";
+  $directorio_destino = "../../DashboardEmpresaFormal/imgproducto";
 
 
 //ACEDEMOS A LOS VALORES DEL ARRAY $FILES

@@ -244,21 +244,12 @@
              
 
             <div class="perfil-usuario-footer">
-                <h3 class="PerfilTitulo"> Perfil</h3>
-                <ul class="lista-datos">
-                    <li><i class="fa-solid fa-heart"></i> Favoritos</li>
-                </ul>
+               
+                
 
                 <br><h3 class="PerfilTitulo"> Soporte</h3>
                 <ul class="lista-datos">
-                    <li><i class="fa-solid fa-circle-info"></i> Términos y  Condiciones</li>
-                    <li><i class="fa-solid fa-circle-info"></i> Políticas de Privacidad</li><br>
-                    <li>
-                        <a href="Inventario.php" class="Inventario">
-                            <i class="fa-solid fa-circle-info"></i>
-                            Inventario 
-                        </a>
-                    </li>
+                   
                     <li>
                         <a href="../CerrarSesion.php" class="Inventario">
                             <i class="fas fa-sign-out"></i>Cerrar Sesión

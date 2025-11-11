@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel con Sidebar</title>
-  <link rel="stylesheet" href="../../css/DashboardAdmin/SolicitudEmpresas.css">
+  <link rel="stylesheet" href="../../css/DashboardAdmin/Empresas.css">
   <!-- Line Awesome para iconos -->
   <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
   <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
@@ -44,6 +44,7 @@
             <li><a href="EmpresasBanneadas.php"class="active"><span class="fa-solid fa-ban"></span><small>Empresas Banneadas</small></a></li>
            <li><a href="InventarioEmpresa.php"><span class="fa-solid fa-boxes-stacked"></span><small>Empresas Inventario</small></a></li>
              <li><a href="RegistroInv.php" ><span class="las la-edit"></span><small>Registro Inventario</small></a></li>
+             <li><a href="BannearEmpresas.php"><span class="fa-solid fa-user-slash"></span><small>Bannear Empresas</small></a></li>
         </ul>
         </div>
     </div>
@@ -59,7 +60,7 @@
         <div class="header-menu">
           <div class="user">
             <span class="las la-power-off"></span>
-            <span><a href="#">Salir</a></span>
+            <span><a href="../CerrarSesion.php">Salir</a></span>
           </div>
         </div>
       </div>

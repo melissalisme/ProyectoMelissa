@@ -46,6 +46,7 @@
             <li><a href="EmpresasBanneadas.php"><span class="las la-clipboard-list"></span><small>Empresas Banneadas</small></a></li>
              <li><a href="InventarioEmpresa.php"><span class="las la-clipboard-list"></span><small>Empresas Inventario</small></a></li>
              <li><a href="RegistroInv.php"><span class="las la-edit"></span><small>Registro Inventario</small></a></li>
+             <li><a href="BannearEmpresas.php"><span class="fa-solid fa-user-slash"></span><small>Bannear Empresas</small></a></li>
         </ul>
         </div>
     </div>
@@ -61,7 +62,7 @@
         <div class="header-menu">
           <div class="user">
             <span class="las la-power-off"></span>
-            <span><a href="#">Salir</a></span>
+            <span><a href="../CerrarSesion.php">Salir</a></span>
           </div>
         </div>
       </div>

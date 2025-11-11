@@ -102,7 +102,7 @@ Swal.fire({
 
         //!MOSTRAR FOTO DE PERFIL
         if(isset($_SESSION['estado']) AND $_SESSION['estado']=="pendiente"){
-            echo"Inicie Sesión";
+            
         }else{
             if(isset($_SESSION['fotoPerfil'])){
                 $fotousuario= $_SESSION['fotoPerfil'];

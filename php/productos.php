@@ -182,7 +182,7 @@
       ?>
 
 
-      <button class="btn-pedido">Realizar Pedido</button>
+      
       
       <?php
       $numeroEmpresa = "591" . $numeroEmpresa; // Código de país + número

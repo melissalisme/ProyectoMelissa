@@ -60,7 +60,7 @@
         <div class="header-menu">
           <div class="user">
             <span class="las la-power-off"></span>
-            <span><a href="#">Salir</a></span>
+            <span><a href="../CerrarSesion.php">Salir</a></span>
           </div>
         </div>
       </div>

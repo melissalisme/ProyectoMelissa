@@ -2,6 +2,9 @@
 session_start();
 include('../conexion.php');
 //RECIBIMOS EL ARRAY CATEGORIA
+
+
+
 $categoria=$_POST['categoria'];
 
 $nombreProducto=$_POST['nombreProducto'];

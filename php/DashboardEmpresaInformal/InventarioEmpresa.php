@@ -247,9 +247,7 @@
          
          ?>
          
-        <section class="table__body">
-         
-        </section>
+       
         
 
 
@@ -304,6 +302,8 @@
                               </button>
                             </div>
                           </form>
+
+                          
                            <form action="InventarioEmpresa.php" method="get">
                               <!-- LOS INPUTS GUARDAN LOS DATOS -->
                                <!-- GUARDANDO ID DEL PRODUCTO DE ESTA FILA -->

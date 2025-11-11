@@ -70,7 +70,11 @@
                 ?>
                 </div>
             </div>
-
+            <!-- Botón de menú (hamburguesa) -->
+            
+            
+          
+            
             <nav class="navbar">
                 <ul>
                     <li class="pestaña"><a href="Index.php">INICIO</a></li>
