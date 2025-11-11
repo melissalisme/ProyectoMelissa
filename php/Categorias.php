@@ -276,7 +276,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
 
                         $idEmpresa=$fila['idEmpresa'];
                         //CONSULTA EL NOMBRE DE LA EMPRESA
-                        $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa";
+                        $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa  AND estado!='banneada' AND estado!='rechazada' AND estado!='pendiente';";
                         
                         $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
                        
@@ -285,7 +285,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                             $nombreEmpresa= $row['nombreEmpresa'];
                             $tipoEmpresa=$row['tipoEmpresa'];
                            
-                        }
+                       
                        
                         $sqlidCategoria="SELECT idCategoria FROM producto_categoria WHERE idProducto='$idproducto'";
                         $resultidCategoria= mysqli_query($conexion, $sqlidCategoria);
@@ -382,7 +382,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
                         echo '</div></div></div>';
 
-
+                     }
                     }
                 } else {
                     echo "<p>No se encontró ningún producto con '".htmlspecialchars($busqueda, ENT_QUOTES, 'UTF-8')."'.</p>";
@@ -422,12 +422,12 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                             
 
                                     //CONSULTA EL NOMBRE DE LA EMPRESA
-                                    $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa";
+                                    $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa AND estado!='banneada' AND estado!='rechazada' AND estado!='pendiente';";
                                     $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
                                     while($row = mysqli_fetch_assoc($resultEmpresa)){
                                         $nombreEmpresa= $row['nombreEmpresa'];
                                         $tipoEmpresa=$row['tipoEmpresa'];
-                                    }
+                                    
 
 
                                             // Aquí va tu código para mostrar cada tarjeta
@@ -494,7 +494,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
 
                         echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
                         echo '</div></div></div>';
-                      
+                        }
                         }
                     } else {
                         echo "<p>No hay productos en esta categoría.</p>";
@@ -526,12 +526,12 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
 
 
                         //CONSULTA EL NOMBRE DE LA EMPRESA
-                        $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa";
+                        $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa AND estado!='banneada' AND estado!='rechazada' AND estado!='pendiente'";
                         $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
                         while($row = mysqli_fetch_assoc($resultEmpresa)){
                             $nombreEmpresa= $row['nombreEmpresa'];
                             $tipoEmpresa=$row['tipoEmpresa'];
-                        }
+                        
 
 
                         echo '<div class="card-product">';
@@ -596,7 +596,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         echo '<p class="price">' . number_format($precio, 2) . ' Bs.</p>';
                         echo '</div></div></div>';       
 
-
+                    }
                 }
 
 
@@ -620,12 +620,12 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                             $promedioResenas=$fila['promedioResenas'];
 
                                     //CONSULTA EL NOMBRE DE LA EMPRESA
-                                    $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa";
+                                    $sqlEmpresa="SELECT* FROM empresa WHERE idEmpresa=$idEmpresa AND estado!='banneada' AND estado!='rechazada' AND estado!='pendiente'";
                                     $resultEmpresa= mysqli_query($conexion, $sqlEmpresa);
                                     while($row = mysqli_fetch_assoc($resultEmpresa)){
                                         $nombreEmpresa= $row['nombreEmpresa'];
                                         $tipoEmpresa=$row['tipoEmpresa'];
-                                    }
+                                   
                                     
                         // Aquí va tu código para mostrar cada tarjeta
                         echo '<div class="card-product">';
@@ -692,7 +692,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                         echo '<p class="price">' . number_format($fila['precio'], 2) . ' Bs.</p>';
                         echo '</div></div></div>';
                         
-                        
+                         }
                         }
                     } else {
                         echo "<p>No hay productos en esta categoría.</p>";
