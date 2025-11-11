@@ -27,24 +27,39 @@
      <?php
                 session_start();
                 include('../conexion.php');
-              
-                if($_SESSION['fotoPerfil']=="") {
-                    $fotoPerfil="perfildefault.png";
-                }else{
-                     $fotoPerfil=$_SESSION['fotoPerfil'];
+
+                if (!isset($_SESSION['fotoPerfil']) OR $_SESSION['fotoPerfil'] == "") {
+                    $fotoPerfil = "perfildefault.png";
+                } else {
+                    $fotoPerfil = $_SESSION['fotoPerfil'];
+                    
                 }
 
-                $LinkTikTok=$_SESSION['LinkTikTok'];
-                $LinkInstagram=$_SESSION['LinkInstagram'];
-                $LinkFacebook=$_SESSION['LinkFacebook']; 
 
-
-
-                if($_SESSION['fondo']=="") {
-                    $fondo="FONDO.png";
-                }else{
-                    $fondo=$_SESSION['fondo'];
+               if (isset($_SESSION['LinkTikTok']) && !empty($_SESSION['LinkTikTok'])) {
+                    $LinkTikTok = $_SESSION['LinkTikTok'];
+                } else {
+                    $LinkTikTok = "";
                 }
+
+                if (isset($_SESSION['LinkInstagram']) && !empty($_SESSION['LinkInstagram'])) {
+                    $LinkInstagram = $_SESSION['LinkInstagram'];
+                } else {
+                    $LinkInstagram = "";
+                }
+
+                if (isset($_SESSION['LinkFacebook']) && !empty($_SESSION['LinkFacebook'])) {
+                    $LinkFacebook = $_SESSION['LinkFacebook'];
+                } else {
+                    $LinkFacebook = "";
+                }
+                
+               if (!isset($_SESSION['fondo']) OR  $_SESSION['fondo'] == "") {
+                    $fondo = "FONDO.png";
+                } else {
+                    $fondo = $_SESSION['fondo'];
+                }
+
 
                 ?>
     <section class="seccion-perfil-usuario">
@@ -84,7 +99,7 @@
                 echo "<h3 class='titulo'>".$nombreUsuario."</h3>";
                 echo "<p class='texto'>".""."</p>";
 
-
+                
 
                 ?>
                     <div class="botenes-bio">

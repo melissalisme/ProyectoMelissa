@@ -61,11 +61,7 @@ if (mysqli_num_rows($result_empresa) > 0) {
     window.location="../html/crearcuentavendedorinformal.html";
     </script>';
 } else {
-    
-}
-//
-
-//! GUARDAR DATOS DE PROPIETARIO
+  //! GUARDAR DATOS DE PROPIETARIO
 $sqlPropietario="INSERT INTO propietario
 (fechaNac, nombre, apPaterno, apMaterno,ci, genero) 
 VALUES 
@@ -78,7 +74,11 @@ if($resultPropietario){
 } else {
     echo "Error al registrar propietario: " . mysqli_error($conexion);
     exit;
-}
+}  
+
+//
+
+
 
 //!ESTADO DE LA EMPRESA
 $estado="pendiente";
@@ -155,4 +155,5 @@ $_SESSION['direccion']=$direccion;
 
 header("Location:Index.php?registro=pendiente");
         exit();
+        }
 ?>

@@ -57,7 +57,7 @@ if (mysqli_num_rows($result_empresa) > 0) {
     </script>';
 } else {
     
-}
+
 
 //! GUARDAR DATOS DE PROPIETARIO
 $sqlPropietario="INSERT INTO propietario
@@ -136,4 +136,5 @@ $_SESSION['tipoEmpresa']=$tipoEmpresa;
 
 header("Location:Index.php?registro=pendiente");
         exit();
+        }
 ?>

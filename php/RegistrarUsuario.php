@@ -19,13 +19,27 @@ $img_type     = $foto['type'];
 
 
 
-$check_sql = "SELECT * FROM usuarioplataforma WHERE nombreUsuario='$nombreUsuario'";
-$result = mysqli_query($conexion, $check_sql);
+$check_empresa_sql = "SELECT * FROM empresa WHERE nombreUsuario='$nombreUsuario' OR nombreEmpresa='$nombreEmpresa'";
+$result_empresa = mysqli_query($conexion, $check_empresa_sql);
 
-if(mysqli_num_rows($result) > 0){
-    echo "<script>alert('El nombre de usuario ya está en uso'); window.history.back();</script>";
-    exit;
-}
+// VERIFICAMOS EL USUARIO EN LA TABLA USUARIOPLATAFORMA
+$check_usuario_sql = "SELECT * FROM usuarioplataforma WHERE nombreUsuario='$nombreUsuario'";
+$result_usuario = mysqli_query($conexion, $check_usuario_sql);
+
+if (mysqli_num_rows($result_empresa) > 0) {
+    // Usuario o empresa ya existen
+    echo '<script>
+    alert("El nombre de usuario o la empresa ya existen en la tabla empresa.");
+    window.location="../html/crearcuentavendedorinformal.html";
+    </script>';
+} elseif (mysqli_num_rows($result_usuario) > 0) {
+    // Usuario ya existe en la otra tabla
+    echo '<script>
+    alert("El nombre de usuario ya existe en la tabla de usuarios de plataforma.");
+    window.location="../html/crearcuentavendedorinformal.html";
+    </script>';
+} else{
+
 
 // Insertar el nombre del archivo, no todo el array
 $sql="INSERT INTO usuarioplataforma 
@@ -57,7 +71,7 @@ if (strpos($img_type, "gif") !== false ||
             $_SESSION['password']=$password;
             $_SESSION['fotoPerfil']=$img_file;
 
-                header("Location:PerfilUsuarioMio.php");
+                header("Location:DashboardConsumidor/PerfilUsuarioMio.php");
                 exit;
 
         } else {
@@ -68,6 +82,7 @@ if (strpos($img_type, "gif") !== false ||
         echo "Error en la consulta: " . mysqli_error($conexion);
         exit;
     }
+}
 }
 
 // Si llegamos hasta aquí es que algo falló
