@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="queguapo.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <h1 class="logo"> Para Melissa </h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="pablo.html">Pablo</a></li>
+                <li><a href="luciana.html">Luciana</a></li>
+                <li><a href="melissa.html">Melissa</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="timeline-section">
+    <h2>Línea de tiempo - Pablo</h2>
+
+    <div class="slider" id="sliderPablo">
+        <button class="prev" onclick="changeSlide('Pablo', -1)">&#10094;</button>
+
+        <div class="slide active">
+            <h3>2022</h3>
+            <p>Te conocí parcialmente... pero quien diría que tu amistad sería la mejor.</p>
+        </div>
+
+        <div class="slide">
+            <h3>2023</h3>
+            <p>Te conocí de mejor forma, en confirmación. Adoré cada momento que jugábamos con la Luciana en vóley y así.</p>
+        </div>
+
+        <div class="slide">
+            <h3>2024</h3>
+            <p>Tal vez algunas cositas a inicios de año, pero posteriormente volvimos a hablar. Ya no tan seguido, pero volvimos jasjdja.</p>
+        </div>
+
+        <div class="slide">
+            <h3>2025</h3>
+            <p>Tuvimos un contacto más distanciado pero ya terminado el año, me alegro de tus logros, de quién fuiste y cómo me ayudaste a vencer mis momentos difíciles.</p>
+        </div>
+
+        <button class="next" onclick="changeSlide('Pablo', 1)">&#10095;</button>
+    </div>
+    <h2>Línea de tiempo - Luciana</h2>
+
+    <div class="slider" id="sliderLuciana">
+        <button class="prev" onclick="changeSlide('Luciana', -1)">&#10094;</button>
+
+        <div class="slide active">
+            <h3>2022</h3>
+            <p>malas amistades nos llevaron a juntarnos para ser amigas </p>
+        </div>
+
+        <div class="slide">
+            <h3>2023</h3>
+            <p>disfruté tanto tu compañía  y creamos muchos recuerdos 
+</p>
+        </div>
+
+        <div class="slide">
+            <h3>2024</h3>
+            <p> la hora del  almuerzo en cada alterna eran lo mejor espero que si se puede volvamos a comer juntas </p>
+        </div>
+
+        <div class="slide">
+            <h3>2025</h3>
+            <p> gracias por el apoyo y los ánimos cuando me sentía sola tú estabas ahí para animarme y alegrarme los días</p>
+        </div>
+
+        <button class="next" onclick="changeSlide('Luciana', 1)">&#10095;</button>
+    </div>
+</section>
+<footer>
+        <p class="footer-text">"Que el universo te devuelva multiplicado todo lo bueno que das."</p>
+    </footer>
+
+<script>
+let currentIndex = { Pablo: 0, Luciana: 0 };
+
+function changeSlide(person, direction) {
+    const slider = document.getElementById("slider" + person);
+    const slides = slider.getElementsByClassName("slide");
+
+    slides[currentIndex[person]].classList.remove("active");
+    currentIndex[person] = (currentIndex[person] + direction + slides.length) % slides.length;
+    slides[currentIndex[person]].classList.add("active");
+}
+</script>
+
+</body>
+</html>

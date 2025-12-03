@@ -404,7 +404,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
         $categoria = $_GET['categoria'];
 
         if ($categoria === "all") {
-            $sql = "SELECT * FROM producto";
+            $sql = "SELECT * FROM producto WHERE stock > 0 ORDER BY promedioResenas DESC, cantidadResenas DESC";
             $resultado = mysqli_query($conexion, $sql);
                 //!IMPRIME TODOS LOS PRODUCTOS
                 if (isset($resultado) && $resultado->num_rows > 0) {
@@ -514,7 +514,9 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
                 $idproducto= $row['idProducto']; 
 
                 
-                $sqlProductoDatos="SELECT * FROM producto WHERE idProducto=$idproducto;";
+                $sqlProductoDatos="SELECT * FROM producto WHERE idProducto=$idproducto AND stock > 0 ORDER BY promedioResenas DESC, cantidadResenas DESC";
+
+                
                 $resultadoProductoDatos= mysqli_query($conexion, $sqlProductoDatos);
                 while($rowProductoDatos = mysqli_fetch_assoc($resultadoProductoDatos)){     
                 $fotoProducto=$rowProductoDatos['fotoProducto']; 
@@ -605,7 +607,7 @@ if  (isset($_GET['busqueda']) && trim($_GET['busqueda']) !== '') {
     }  
     
 }else{
-    $sql = "SELECT * FROM producto";
+    $sql = "SELECT * FROM producto WHERE stock > 0 ORDER BY promedioResenas DESC, cantidadResenas DESC";
             $resultado = mysqli_query($conexion, $sql);
                 //!IMPRIME TODOS LOS PRODUCTOS
                 if (isset($resultado) && $resultado->num_rows > 0) {

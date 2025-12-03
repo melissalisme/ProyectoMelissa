@@ -1,0 +1,261 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    background: linear-gradient(to bottom, #FFE4E1, #FFF5F7);
+    color: #333;
+    line-height: 1.6;
+}
+header {
+    background: rgba(255, 192, 203, 0.8);
+    padding: 15px 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #D46A6A;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #6A4DFF;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-links li a:hover {
+    background: #FFD1DC;
+    color: #D46A6A;
+    box-shadow: 0 0 8px rgba(212,106,106,0.5);
+}
+.main-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+.hero-img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    opacity: 0.85;
+    border: 1px;
+}
+
+.hero h2.frase-principal {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #D46A6A;
+    background: rgba(255,255,255,0.6);
+    display: inline-block;
+    padding: 15px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease-in;
+}
+.tarjetas-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.tarjeta {
+    background: #fff;
+    padding: 20px;
+    width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+}
+.timeline-section {
+    margin-top: 60px;
+}
+
+.timeline-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    color: #D46A6A;
+}
+
+.slider {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #FFF0F5;
+    padding: 30px 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.slide {
+    display: none;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.slide.active {
+    display: block;
+    animation: fadeSlide 0.7s ease;
+}
+
+.slider button.prev,
+.slider button.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #D46A6A;
+    color: #fff;
+    border: none;
+    font-size: 1.5rem;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.slider button.prev:hover,
+.slider button.next:hover {
+    background: #FFB6C1;
+    color: #D46A6A;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.slider button.prev {
+    left: 10px;
+}
+
+.slider button.next {
+    right: 10px;
+}
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    background: rgba(255,192,203,0.3);
+    color: #D46A6A;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+}
+
+footer::before {
+    content: "✦   ✧   ✦";
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 768px) {
+    .tarjetas-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .slider {
+        width: 90%;
+        padding: 20px 10px;
+    }
+
+    .hero h2.frase-principal {
+        font-size: 1.5rem;
+    }
+}
+
+.luciana-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.carta-luciana {
+    background: rgba(255, 245, 251, 0.7); 
+    border: 2px solid #ffb3d9;
+    border-radius: 18px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 0 12px rgba(255, 120, 180, 0.35);
+}
+
+.carta-luciana h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #ff66b2;
+}
+
+.texto-carta {
+    font-size: 1.1rem;
+    line-height: 1.7rem;
+    white-space: pre-line; 
+}
+.galeria-amigas h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #ff66b2;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.galeria-grid img,
+.galeria-grid video {
+    width: 100%;
+    height: 300px;
+    max-width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.8);
+    margin: 10px;
+    transition: transform 0.3s ease;
+}
+
+.galeria-grid img:hover,
+.galeria-grid video:hover {
+    transform: scale(1.05);
+}
